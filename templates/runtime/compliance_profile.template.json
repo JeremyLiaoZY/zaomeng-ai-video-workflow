@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "content_mode": "narrative",
+  "requires_independent_compliance_review": false,
+  "commercial_claims": [],
+  "reference_rights_status": "not_applicable",
+  "likeness_or_voice_rights_status": "not_applicable",
+  "safety_presentation_notes": [],
+  "status": "draft",
+  "approval": {
+    "ai_review": "pending",
+    "human_review": "pending",
+    "review_owner": ""
+  }
+}

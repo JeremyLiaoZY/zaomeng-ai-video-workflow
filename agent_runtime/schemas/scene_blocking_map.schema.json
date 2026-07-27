@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene Blocking Map",
+  "description": "A project-level, human-reviewable overhead map for stable scene blocking. Coordinates are relative and are not physical measurements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "blocking_map_id",
+    "scene_asset_id",
+    "title",
+    "revision",
+    "status",
+    "coordinate_system",
+    "text_diagram",
+    "zones",
+    "anchors",
+    "subjects",
+    "paths",
+    "no_cross_zones",
+    "axis",
+    "shot_overrides",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "blocking_map_id": {
+      "type": "string",
+      "pattern": "^blocking_[A-Za-z0-9_-]{1,80}$"
+    },
+    "scene_asset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "title": {"type": "string", "minLength": 1, "maxLength": 160},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "review", "approved", "locked"]},
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "width", "height", "north_label", "south_label", "scale_note", "screen_side_policy"],
+      "properties": {
+        "mode": {"const": "relative_top_down"},
+        "width": {"type": "integer", "minimum": 10, "maximum": 100},
+        "height": {"type": "integer", "minimum": 10, "maximum": 100},
+        "north_label": {"type": "string", "minLength": 1, "maxLength": 40},
+        "south_label": {"type": "string", "minLength": 1, "maxLength": 40},
+        "scale_note": {"type": "string", "minLength": 1, "maxLength": 240},
+        "screen_side_policy": {
+          "enum": ["WORLD_ONLY", "SCREEN_MAPPING_DECLARED_PER_SHOT"]
+        }
+      }
+    },
+    "text_diagram": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 80,
+      "items": {"$ref": "#/$defs/zone"}
+    },
+    "anchors": {
+      "type": "array",
+      "maxItems": 120,
+      "items": {"$ref": "#/$defs/anchor"}
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 160,
+      "items": {"$ref": "#/$defs/subject"}
+    },
+    "paths": {
+      "type": "array",
+      "maxItems": 120,
+      "items": {"$ref": "#/$defs/path"}
+    },
+    "no_cross_zones": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 80}
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dominant_world_axis", "camera_safe_side", "screen_mapping_note"],
+      "properties": {
+        "dominant_world_axis": {"type": "string", "minLength": 1, "maxLength": 240},
+        "camera_safe_side": {"type": "string", "minLength": 1, "maxLength": 240},
+        "screen_mapping_note": {"type": "string", "minLength": 1, "maxLength": 320}
+      }
+    },
+    "shot_overrides": {
+      "type": "array",
+      "maxItems": 240,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shot_id", "start_state", "end_state", "path_ids", "deviations", "status"],
+        "properties": {
+          "shot_id": {"type": "string", "minLength": 1, "maxLength": 80},
+          "start_state": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "end_state": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "path_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1, "maxLength": 80}
+          },
+          "deviations": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 400}
+          },
+          "status": {"enum": ["draft", "review", "approved"]}
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["human_status", "reviewed_revision", "review_note"],
+      "properties": {
+        "human_status": {"enum": ["pending", "approved", "rejected"]},
+        "reviewed_revision": {"type": ["integer", "null"], "minimum": 1},
+        "review_note": {"type": "string", "maxLength": 1200}
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 100},
+        "y": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone_id", "label", "kind", "x", "y", "width", "height", "purpose"],
+      "properties": {
+        "zone_id": {"type": "string", "pattern": "^zone_[A-Za-z0-9_-]{1,80}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "kind": {"enum": ["action", "seating", "aisle", "entry", "exit", "platform", "camera", "restricted", "other"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 100},
+        "y": {"type": "number", "minimum": 0, "maximum": 100},
+        "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+        "height": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 400}
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor_id", "label", "kind", "x", "y"],
+      "properties": {
+        "anchor_id": {"type": "string", "pattern": "^anchor_[A-Za-z0-9_-]{1,80}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "kind": {"enum": ["door", "window", "furniture", "prop", "structure", "light", "camera", "other"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 100},
+        "y": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject_id",
+        "label",
+        "kind",
+        "asset_ref",
+        "zone_id",
+        "x",
+        "y",
+        "facing",
+        "count",
+        "formation",
+        "state"
+      ],
+      "properties": {
+        "subject_id": {"type": "string", "pattern": "^subject_[A-Za-z0-9_-]{1,80}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "kind": {"enum": ["character", "group"]},
+        "asset_ref": {"type": "string", "maxLength": 128},
+        "zone_id": {"type": "string", "pattern": "^zone_[A-Za-z0-9_-]{1,80}$"},
+        "x": {"type": "number", "minimum": 0, "maximum": 100},
+        "y": {"type": "number", "minimum": 0, "maximum": 100},
+        "facing": {"type": "string", "minLength": 1, "maxLength": 160},
+        "count": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "formation": {"type": "string", "minLength": 1, "maxLength": 240},
+        "state": {"type": "string", "minLength": 1, "maxLength": 400}
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_id", "label", "subject_ids", "points", "trigger", "end_state"],
+      "properties": {
+        "path_id": {"type": "string", "pattern": "^path_[A-Za-z0-9_-]{1,80}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "subject_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^subject_[A-Za-z0-9_-]{1,80}$"}
+        },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 40,
+          "items": {"$ref": "#/$defs/point"}
+        },
+        "trigger": {"type": "string", "minLength": 1, "maxLength": 400},
+        "end_state": {"type": "string", "minLength": 1, "maxLength": 400}
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "emotion_curve_id": "EMO_EP01_SC01",
+  "scope": "scene",
+  "source_revision": "episode_outline_EP01_r1",
+  "revision": 1,
+  "status": "draft",
+  "beats": [
+    {
+      "id": "beat_01",
+      "order": 0,
+      "trigger": "角色A发现桌面上的证据被移动",
+      "audience_state_before": "以为谈话仍可维持表面礼貌",
+      "audience_state_after": "意识到角色B已经先一步掌握主动权",
+      "character_states": [
+        {
+          "character_id": "CHAR_A",
+          "internal_state": "警觉但不愿暴露",
+          "observable_behaviors": [
+            "视线在证据上停半拍后移开",
+            "呼吸变浅",
+            "手指停止敲桌"
+          ]
+        }
+      ],
+      "audiovisual_externalization": {
+        "camera": "固定中近景，只做极小构图修正，不替角色表演",
+        "performance": "先压住反应，再让手指停下成为泄漏",
+        "lighting": "维持原光向，不用突然变色替代情绪",
+        "sound": "环境声床短暂变薄，保留一次指尖离桌的轻响",
+        "editing": "比信息镜头多留半拍，让观众先读到克制",
+        "hold_seconds": 0.6
+      }
+    },
+    {
+      "id": "beat_02",
+      "order": 1,
+      "trigger": "角色B说出只有角色A知道的细节",
+      "audience_state_before": "怀疑角色B掌握证据",
+      "audience_state_after": "确认双方权力关系已经反转",
+      "character_states": [
+        {
+          "character_id": "CHAR_A",
+          "internal_state": "被击中但仍试图维持体面",
+          "observable_behaviors": [
+            "下颌短暂绷紧",
+            "身体重心从前倾收回椅背",
+            "回答前吞咽一次"
+          ]
+        }
+      ],
+      "audiovisual_externalization": {
+        "camera": "对白落下后才缓慢推近，停在可读的眼神距离",
+        "performance": "不立刻爆发，以重心后撤表现失去主动",
+        "lighting": "继续保持同一空间光线与肤色连续",
+        "sound": "对白尾音后留安静，远处环境声再回来",
+        "editing": "不抢切反打，先完成权力反转的结果状态",
+        "hold_seconds": 1.0
+      }
+    }
+  ],
+  "approval": {
+    "state": "pending",
+    "revision": null,
+    "approved_by": "",
+    "approved_at": ""
+  }
+}

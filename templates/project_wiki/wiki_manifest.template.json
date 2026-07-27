@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "wiki_id": "WIKI_PROJECT",
+  "project_id": "",
+  "purpose": "索引项目正式产物、来源、决策与知识空白；不复制或覆盖正式 manifest。",
+  "revision": 1,
+  "status": "draft",
+  "sections": [
+    {
+      "id": "project_truth",
+      "title": "项目真值",
+      "source_paths": [
+        "00_script",
+        "01_assets",
+        "02_shots",
+        "03_audio",
+        "04_videos",
+        "05_runtime"
+      ],
+      "index_path": "wiki/index.md",
+      "authority": "pointers_only"
+    },
+    {
+      "id": "source_notes",
+      "title": "外部来源与内部研究",
+      "source_paths": [],
+      "index_path": "wiki/sources.md",
+      "authority": "evidence_with_citations"
+    },
+    {
+      "id": "decision_log",
+      "title": "决策与变更日志",
+      "source_paths": [
+        "05_runtime/run_log.md"
+      ],
+      "index_path": "wiki/log.md",
+      "authority": "append_only_summary"
+    },
+    {
+      "id": "knowledge_gaps",
+      "title": "知识空白与待验证假设",
+      "source_paths": [],
+      "index_path": "wiki/gaps.md",
+      "authority": "proposal_only"
+    }
+  ],
+  "rules": {
+    "raw_sources_are_immutable": true,
+    "wiki_can_approve": false,
+    "wiki_can_override_manifest": false,
+    "generated_summary_requires_source_pointer": true,
+    "deletion_requires_shared_source_check": true
+  },
+  "approval": {
+    "state": "pending",
+    "revision": null,
+    "approved_by": "",
+    "approved_at": ""
+  }
+}

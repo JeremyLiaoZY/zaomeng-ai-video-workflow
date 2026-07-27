@@ -1,0 +1,45 @@
+{
+  "version": "zaomeng.auto_edit_job.v1",
+  "job_id": "edit_job_001",
+  "project_id": "project_001",
+  "project_name": "",
+  "script_text": "",
+  "audio_cue_sheet_path": "03_audio/audio_cue_sheet.json",
+  "target": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_ms": 0
+  },
+  "primary_audio": {
+    "asset_id": "",
+    "role": "voiceover",
+    "path": "",
+    "duration_ms": 0,
+    "segments": []
+  },
+  "visual_beats": [],
+  "mix_policy": {
+    "target_lufs": -16,
+    "true_peak_db": -1.5,
+    "dialogue_priority": true,
+    "ducking": {
+      "enabled": true,
+      "threshold": 0.04,
+      "ratio": 8,
+      "attack_ms": 20,
+      "release_ms": 250
+    }
+  },
+  "audio_tracks": [],
+  "subtitle_cues": [],
+  "render_policy": {
+    "renderer": "ffmpeg",
+    "allowed_transitions": ["cut"],
+    "allow_original_audio": false,
+    "export_stems": true,
+    "stem_format": "mp3",
+    "require_continuous_timeline": true,
+    "require_probe_pass": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "review_id": "review_001",
+  "project_name": "",
+  "review_mode": "independent_packet_gate",
+  "packet_type": "story_packet",
+  "packet_path": "",
+  "target_type": "packet",
+  "target_path": "",
+  "gate_position": {
+    "after_packet": "story_packet",
+    "before_packet": "asset_packet"
+  },
+  "verdict": {
+    "stage_1": {
+      "status": "pending",
+      "focus": ["correctness", "completeness", "continuity", "premise_preservation"]
+    },
+    "stage_2": {
+      "status": "pending",
+      "focus": ["craft", "followability", "control", "production_readiness"]
+    },
+    "compliance": {
+      "status": "pending",
+      "focus": ["text_leak", "fake_media_claim", "policy_redline"]
+    },
+    "overall": "pending"
+  },
+  "pass_to": {
+    "next_skill": "",
+    "next_packet": ""
+  },
+  "route_back": {
+    "skill": "",
+    "target_path": "",
+    "reason": ""
+  },
+  "blocking": [],
+  "issues": [
+    {
+      "stage": "stage_1",
+      "category": "coverage",
+      "severity": "high",
+      "target_id": "",
+      "problem": "",
+      "evidence": "",
+      "route_back_to": ""
+    }
+  ],
+  "strengths": [],
+  "recheck_required": true,
+  "notes": ""
+}

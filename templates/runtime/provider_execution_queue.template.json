@@ -1,0 +1,14 @@
+{
+  "version": "zaomeng.provider_execution_queue.v1",
+  "project_id": "project-id",
+  "active_run_id": "pexrun_00000000000000000000000000000000",
+  "updated_at": "",
+  "runs": [],
+  "truth": {
+    "provider_calls": 0,
+    "simulation_adapter_calls": 0,
+    "paid_operations_executed": false,
+    "publication_allowed": false,
+    "prepare_only": true
+  }
+}

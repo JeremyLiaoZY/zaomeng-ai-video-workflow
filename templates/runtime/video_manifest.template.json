@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "project_name": "",
+  "creation_mode_notes": {
+    "all_reference": "多张角色、场景、道具或关键帧参考加一份正式提示词，可含多个内部镜头",
+    "single_image": "一张主图驱动一个连续镜头",
+    "first_last_frame": "首图和尾图锁定一个连续变化过程"
+  },
+  "items": []
+}

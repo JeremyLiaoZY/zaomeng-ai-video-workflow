@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "STYLE_LOOK_SOUND_BIBLE_v001",
+  "version": "v001",
+  "status": "draft",
+  "owner_file": "K02_PROJECT_BIBLE_状态依赖_实验日志_v18.13.txt",
+  "created_from": [
+    "00_script/project_configuration_draft.md",
+    "00_script/script_breakdown.md"
+  ],
+  "approved_reference_analysis_ids": [],
+  "locked_fields": [],
+  "allowed_changes": [
+    "approved_project_revision",
+    "approved_style_route_revision"
+  ],
+  "deprecated_by": "",
+  "style_route": {
+    "selection_mode": "unconfigured",
+    "user_specified_priority": true,
+    "internal_reference_anchor": "",
+    "primary_director_language": "",
+    "supporting_narrative_method": "",
+    "local_camera_technique": "",
+    "selection_rationale": "",
+    "story_fit": "",
+    "reference_boundary": "Director or cinematographer names are internal research anchors only. Final model prompts use translated, executable audiovisual language."
+  },
+  "look_bible": {
+    "visual_baseline": "",
+    "palette_logic": "",
+    "material_texture_logic": "",
+    "lighting_language": "",
+    "camera_language": "",
+    "editing_language": "",
+    "performance_language": "",
+    "frame_format_adaptation": ""
+  },
+  "aesthetic_direction": {
+    "aesthetic_thesis": "",
+    "audience_stance": "",
+    "perception_order": [],
+    "sensory_priority": [],
+    "spatial_grammar": "",
+    "temporal_rhythm": "",
+    "contrast_logic": "",
+    "anti_cliche": []
+  },
+  "sound_bible": {
+    "sound_language": "",
+    "music_strategy": "",
+    "dialogue_strategy": "",
+    "ambience_strategy": "",
+    "foley_strategy": "",
+    "silence_and_transition_strategy": ""
+  },
+  "variation_policy": {
+    "allowed_variation": [],
+    "forbidden_drift": [],
+    "project_exceptions": []
+  },
+  "approval": {
+    "ai_review": "pending",
+    "human_review": "pending",
+    "review_note": ""
+  }
+}

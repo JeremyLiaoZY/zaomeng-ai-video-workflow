@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/auto_edit_job.schema.json",
+  "title": "Zaomeng Auto Edit Job",
+  "type": "object",
+  "required": [
+    "version",
+    "job_id",
+    "project_id",
+    "project_name",
+    "script_text",
+    "target",
+    "primary_audio",
+    "visual_beats",
+    "subtitle_cues",
+    "render_policy"
+  ],
+  "properties": {
+    "version": { "const": "zaomeng.auto_edit_job.v1" },
+    "job_id": { "type": "string", "minLength": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "project_name": { "type": "string", "minLength": 1 },
+    "script_text": { "type": "string", "minLength": 1 },
+    "audio_cue_sheet_path": { "type": "string" },
+    "target": {
+      "type": "object",
+      "required": ["width", "height", "fps", "duration_ms"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 64, "maximum": 3840 },
+        "height": { "type": "integer", "minimum": 64, "maximum": 3840 },
+        "fps": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "duration_ms": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "primary_audio": {
+      "type": "object",
+      "required": ["asset_id", "role", "path", "duration_ms", "segments"],
+      "properties": {
+        "asset_id": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["voiceover", "dialogue"] },
+        "path": { "type": "string", "minLength": 1 },
+        "duration_ms": { "type": "integer", "minimum": 1 },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["segment_id", "start_ms", "end_ms", "text"],
+            "properties": {
+              "segment_id": { "type": "string", "minLength": 1 },
+              "start_ms": { "type": "integer", "minimum": 0 },
+              "end_ms": { "type": "integer", "minimum": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "visual_beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "visual_beat_id",
+          "narration_segment_id",
+          "start_ms",
+          "end_ms",
+          "narration_text",
+          "label",
+          "visual_goal",
+          "source_type",
+          "candidates"
+        ],
+        "properties": {
+          "visual_beat_id": { "type": "string", "minLength": 1 },
+          "narration_segment_id": { "type": "string", "minLength": 1 },
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 1 },
+          "narration_text": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "selling_point": { "type": "string" },
+          "visual_goal": { "type": "string", "minLength": 1 },
+          "source_type": { "enum": ["visual_only", "talking_head"] },
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate_id",
+                "asset_id",
+                "take_id",
+                "review_status",
+                "review_evidence_path",
+                "path",
+                "source_in_ms",
+                "source_out_ms",
+                "semantic_summary",
+                "semantic_score",
+                "has_audio"
+              ],
+              "properties": {
+                "candidate_id": { "type": "string", "minLength": 1 },
+                "asset_id": { "type": "string", "minLength": 1 },
+                "take_id": { "type": "string", "minLength": 1 },
+                "review_status": { "enum": ["accepted", "structural_simulation"] },
+                "review_evidence_path": { "type": "string", "minLength": 1 },
+                "path": { "type": "string", "minLength": 1 },
+                "source_in_ms": { "type": "integer", "minimum": 0 },
+                "source_out_ms": { "type": "integer", "minimum": 1 },
+                "semantic_summary": { "type": "string" },
+                "semantic_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                "has_audio": { "type": "boolean" },
+                "default_use_original_audio": { "type": "boolean" },
+                "default_audio_gain_db": { "type": "number", "minimum": -96, "maximum": 12 }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mix_policy": { "$ref": "#/$defs/mixPolicy" },
+    "audio_tracks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/audioTrack" }
+    },
+    "subtitle_cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms", "text"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "render_policy": {
+      "type": "object",
+      "required": [
+        "renderer",
+        "allowed_transitions",
+        "allow_original_audio",
+        "require_continuous_timeline",
+        "require_probe_pass"
+      ],
+      "properties": {
+        "renderer": { "const": "ffmpeg" },
+        "allowed_transitions": {
+          "type": "array",
+          "items": { "enum": ["cut"] },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "allow_original_audio": { "type": "boolean" },
+        "export_stems": { "type": "boolean" },
+        "stem_format": { "enum": ["mp3", "wav"] },
+        "require_continuous_timeline": { "const": true },
+        "require_probe_pass": { "const": true }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mixPolicy": {
+      "type": "object",
+      "required": ["target_lufs", "true_peak_db", "dialogue_priority", "ducking"],
+      "properties": {
+        "target_lufs": { "type": "number", "minimum": -30, "maximum": -5 },
+        "true_peak_db": { "type": "number", "minimum": -12, "maximum": 0 },
+        "dialogue_priority": { "type": "boolean" },
+        "ducking": {
+          "type": "object",
+          "required": ["enabled", "threshold", "ratio", "attack_ms", "release_ms"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "threshold": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "ratio": { "type": "number", "minimum": 1, "maximum": 20 },
+            "attack_ms": { "type": "integer", "minimum": 1, "maximum": 2000 },
+            "release_ms": { "type": "integer", "minimum": 1, "maximum": 5000 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "audioTrack": {
+      "type": "object",
+      "required": [
+        "track_id",
+        "cue_id",
+        "asset_id",
+        "layer",
+        "path",
+        "source_in_ms",
+        "source_out_ms",
+        "timeline_in_ms",
+        "timeline_out_ms",
+        "gain_db",
+        "fade_in_ms",
+        "fade_out_ms",
+        "duck_under_dialogue",
+        "status",
+        "review_evidence_path",
+        "rights_status"
+      ],
+      "properties": {
+        "track_id": { "type": "string", "minLength": 1 },
+        "cue_id": { "type": "string", "minLength": 1 },
+        "asset_id": { "type": "string", "minLength": 1 },
+        "layer": { "enum": ["dialogue", "voiceover", "foley", "atmos", "music", "vfx"] },
+        "path": { "type": "string", "minLength": 1 },
+        "source_in_ms": { "type": "integer", "minimum": 0 },
+        "source_out_ms": { "type": "integer", "minimum": 1 },
+        "timeline_in_ms": { "type": "integer", "minimum": 0 },
+        "timeline_out_ms": { "type": "integer", "minimum": 1 },
+        "gain_db": { "type": "number", "minimum": -96, "maximum": 12 },
+        "fade_in_ms": { "type": "integer", "minimum": 0 },
+        "fade_out_ms": { "type": "integer", "minimum": 0 },
+        "duck_under_dialogue": { "type": "boolean" },
+        "status": { "enum": ["accepted", "structural_simulation"] },
+        "review_evidence_path": { "type": "string", "minLength": 1 },
+        "rights_status": { "enum": ["cleared", "simulation_only"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

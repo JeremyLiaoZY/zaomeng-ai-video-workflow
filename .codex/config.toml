@@ -1,0 +1,21 @@
+[features]
+hooks = true
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "bash .codex/hooks/detect-feedback-signal.sh"
+timeout = 5
+
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "bash .codex/hooks/check-evolution.sh"
+timeout = 5
+
+[[hooks.PostToolUse]]
+matcher = "apply_patch|Edit|Write"
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "bash .codex/hooks/mark-review-needed.sh"
+timeout = 3

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Variation Plan",
+  "type": "object",
+  "required": ["version", "project_id", "items"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clip_id", "candidate_count", "attempt_budget", "freeze", "allowed_to_vary", "variants", "selection_criteria", "status"],
+        "properties": {
+          "clip_id": { "type": "string", "minLength": 1 },
+          "candidate_count": { "type": "integer", "minimum": 1 },
+          "attempt_budget": { "type": "integer", "minimum": 1 },
+          "freeze": { "type": "array", "items": { "type": "string" } },
+          "allowed_to_vary": { "type": "array", "items": { "type": "string" } },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["variation_id", "change_kind", "changed_variable"],
+              "properties": {
+                "variation_id": { "type": "string", "minLength": 1 },
+                "change_kind": { "enum": ["baseline", "seed_only", "prompt_clause", "reference", "mode", "decomposition", "post_only"] },
+                "changed_variable": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "selection_criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "status": { "enum": ["planned", "running", "reviewing", "selected", "exhausted", "blocked"] }
+        }
+      }
+    }
+  }
+}

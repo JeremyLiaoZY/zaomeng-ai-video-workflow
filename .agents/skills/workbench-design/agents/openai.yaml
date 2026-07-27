@@ -1,0 +1,4 @@
+interface:
+  display_name: "造梦舱工作台设计"
+  short_description: "审计并完善造梦舱生成页、生产画布与工作台整体界面体验"
+  default_prompt: "使用 $workbench-design 审计当前界面，保持造梦舱既有视觉语言并完成可验证的设计改进。"

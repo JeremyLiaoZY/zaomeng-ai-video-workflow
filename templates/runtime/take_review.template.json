@@ -1,0 +1,27 @@
+{
+  "project_id": "",
+  "clip_id": "",
+  "take_id": "",
+  "generation_run_id": null,
+  "source_status": "",
+  "verdict": "",
+  "repair_route": "",
+  "observed_start_state": {},
+  "observed_end_state": {},
+  "confirmed_state_variant_dependencies": {
+    "character_state_variants": [],
+    "location_state_variants": [],
+    "prop_state_variants": []
+  },
+  "confirmed_composition_keyframe_dependencies": [],
+  "completed_beats": [],
+  "incomplete_beats": [],
+  "unexpected_completed_beats": [],
+  "continuity_breaks": [],
+  "accepted_deviations": [],
+  "recommended_state_variant_updates": [],
+  "recommended_composition_updates": [],
+  "observation_confidence": "",
+  "uncertainties": [],
+  "requires_user_confirmation": false
+}

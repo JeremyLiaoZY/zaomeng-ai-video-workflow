@@ -1,0 +1,55 @@
+{
+  "version": "zaomeng.edit_plan.v1",
+  "plan_id": "edit_plan_001",
+  "job_id": "edit_job_001",
+  "project_id": "project_001",
+  "source_engine": {
+    "name": "fast_aicut_sidecar",
+    "contract": "workbench.edit_plan.v1",
+    "mode": "external_sidecar",
+    "source_revision": ""
+  },
+  "timeline": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_ms": 0
+  },
+  "primary_audio": {
+    "asset_id": "",
+    "role": "voiceover",
+    "path": "",
+    "duration_ms": 0,
+    "segments": []
+  },
+  "audio_cue_sheet_path": "03_audio/audio_cue_sheet.json",
+  "mix_policy": {
+    "target_lufs": -16,
+    "true_peak_db": -1.5,
+    "dialogue_priority": true,
+    "ducking": {
+      "enabled": true,
+      "threshold": 0.04,
+      "ratio": 8,
+      "attack_ms": 20,
+      "release_ms": 250
+    }
+  },
+  "audio_tracks": [],
+  "clips": [],
+  "subtitle_cues": [],
+  "render_policy": {
+    "renderer": "ffmpeg",
+    "require_probe_pass": true,
+    "export_stems": true,
+    "stem_format": "mp3"
+  },
+  "validation": {
+    "status": "failed",
+    "checks": []
+  },
+  "review": {
+    "ai_review": "pending",
+    "human_review": "pending"
+  }
+}

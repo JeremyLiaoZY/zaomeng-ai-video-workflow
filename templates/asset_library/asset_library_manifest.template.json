@@ -1,0 +1,69 @@
+{
+  "project_name": "",
+  "source_script_path": "",
+  "aspect_ratios": ["9:16", "16:9"],
+  "characters": [
+    {
+      "asset_id": "char_001",
+      "name": "",
+      "card_path": "01_assets/characters/char_001.md",
+      "required_views": ["face_front", "face_side", "full_body_front", "full_body_side", "full_body_back"],
+      "action_assets": [],
+      "state_variants": [],
+      "continuity_anchors": []
+    }
+  ],
+  "locations": [
+    {
+      "asset_id": "loc_001",
+      "name": "",
+      "master_scene_path": "01_assets/locations/loc_001_master.md",
+      "nine_grid_path": "01_assets/locations/loc_001_nine_grid.md",
+      "blocking_map_path": "01_assets/locations/loc_001_blocking_map.json",
+      "state_variants": [],
+      "angle_variants": [],
+      "movable_props": [],
+      "spatial_rules": [],
+      "key_camera_positions": []
+    }
+  ],
+  "props": [
+    {
+      "asset_id": "prop_001",
+      "name": "",
+      "prop_type": "physical",
+      "card_path": "01_assets/props/prop_001.md",
+      "state_variants": [],
+      "state_transitions": [],
+      "story_function": ""
+    }
+  ],
+  "color_palettes": [
+    {
+      "asset_id": "palette_001",
+      "name": "",
+      "palette_path": "01_assets/palettes/palette_001.md"
+    }
+  ],
+  "composition_keyframes": [
+    {
+      "asset_id": "comp_001",
+      "name": "",
+      "card_path": "01_assets/compositions/comp_001.md",
+      "purpose": "blocking",
+      "based_on": {
+        "characters": [],
+        "character_state_variants": [],
+        "locations": [],
+        "location_state_variants": [],
+        "props": [],
+        "prop_state_variants": []
+      }
+    }
+  ],
+  "reference_policy": {
+    "base_assets_are_clean_and_reusable": true,
+    "mood_frames_are_separate_references": true,
+    "do_not_mix_finished_atmosphere_into_base_assets": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "shot_id": "shot_001",
+  "generation_unit_id": "unit_001",
+  "internal_shot_count": 1,
+  "duration_source": "ai_director",
+  "status": "draft",
+  "inputs": {
+    "shot_ir": "shot_ir.json",
+    "previous_continuity_state": "",
+    "character_assets": [],
+    "character_state_variants": [],
+    "location_assets": [],
+    "location_state_variants": [],
+    "prop_assets": [],
+    "prop_state_variants": [],
+    "reference_bindings": [
+      {
+        "asset_id": "char_001",
+        "upload_ref": "@图片1",
+        "authority": "角色脸、年龄感和基础发型"
+      }
+    ],
+    "style_references": [],
+    "composition_keyframes": []
+  },
+  "outputs": {
+    "shot_ir": "shot_ir.json",
+    "shot_brief": "shot_brief.md",
+    "first_frame_prompt": "first_frame_prompt.txt",
+    "last_frame_prompt": "last_frame_prompt.txt",
+    "video_prompt_seedance": "video_prompt_seedance.txt",
+    "video_prompt_kling": "video_prompt_kling.txt",
+    "voice_direction": "voice_direction.md",
+    "continuity_state": "continuity_state.json"
+  },
+  "checks": {
+    "has_shot_ir": false,
+    "has_first_frame_prompt": false,
+    "has_last_frame_prompt": false,
+    "has_video_prompt": false,
+    "has_voice_direction": false,
+    "has_continuity_state": false,
+    "continues_previous_shot": false,
+    "declares_state_variant_dependencies": false,
+    "declares_composition_keyframes": false
+  }
+}

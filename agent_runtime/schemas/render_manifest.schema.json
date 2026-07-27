@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Render Manifest",
+  "type": "object",
+  "required": ["version", "project_name", "status", "waves"],
+  "properties": {
+    "version": { "const": "2.0" },
+    "project_name": { "type": "string" },
+    "reference_index_path": { "type": "string" },
+    "status": { "enum": ["dry_run", "planned", "running", "reviewing", "complete", "blocked"] },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["wave_id", "items"],
+        "properties": {
+          "wave_id": { "type": "string" },
+          "description": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["asset_id", "asset_type", "prompt_source", "references", "output_path", "status"],
+              "properties": {
+                "asset_id": { "type": "string", "minLength": 1 },
+                "asset_type": { "type": "string", "minLength": 1 },
+                "prompt_source": { "type": "string" },
+                "references": { "type": "array" },
+                "output_path": { "type": "string" },
+                "status": { "enum": ["planned", "generated", "needs_review", "approved", "rejected", "stale", "blocked"] },
+                "generation_run_id": { "type": ["string", "null"] },
+                "reviewed_by": { "type": "string" },
+                "reason_if_blocked": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

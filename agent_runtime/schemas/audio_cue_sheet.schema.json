@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/audio_cue_sheet.schema.json",
+  "title": "Zaomeng Director Audio Cue Sheet",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "duration_ms",
+    "director_intent",
+    "mix_policy",
+    "cues",
+    "review"
+  ],
+  "properties": {
+    "version": { "const": "zaomeng.audio_cue_sheet.v1" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "duration_ms": { "type": "integer", "minimum": 1 },
+    "director_intent": {
+      "type": "object",
+      "required": [
+        "core_narrative",
+        "audience_feeling",
+        "rhythm_shape",
+        "music_decision",
+        "silence_strategy",
+        "sound_priority"
+      ],
+      "properties": {
+        "core_narrative": { "type": "string" },
+        "audience_feeling": { "type": "string" },
+        "rhythm_shape": { "type": "string" },
+        "music_decision": { "type": "string" },
+        "silence_strategy": { "type": "string" },
+        "sound_priority": {
+          "type": "array",
+          "items": { "enum": ["dialogue", "voiceover", "foley", "atmos", "music", "vfx", "source_audio"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "mix_policy": { "$ref": "#/$defs/mixPolicy" },
+    "cues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/audioCue" }
+    },
+    "review": { "$ref": "#/$defs/reviewState" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mixPolicy": {
+      "type": "object",
+      "required": [
+        "target_lufs",
+        "true_peak_db",
+        "dialogue_priority",
+        "ducking"
+      ],
+      "properties": {
+        "target_lufs": { "type": "number", "minimum": -30, "maximum": -5 },
+        "true_peak_db": { "type": "number", "minimum": -12, "maximum": 0 },
+        "dialogue_priority": { "type": "boolean" },
+        "ducking": {
+          "type": "object",
+          "required": ["enabled", "threshold", "ratio", "attack_ms", "release_ms"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "threshold": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "ratio": { "type": "number", "minimum": 1, "maximum": 20 },
+            "attack_ms": { "type": "integer", "minimum": 1, "maximum": 2000 },
+            "release_ms": { "type": "integer", "minimum": 1, "maximum": 5000 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "audioCue": {
+      "type": "object",
+      "required": [
+        "cue_id",
+        "track_id",
+        "asset_id",
+        "layer",
+        "path",
+        "source_in_ms",
+        "source_out_ms",
+        "timeline_in_ms",
+        "timeline_out_ms",
+        "narrative_function",
+        "sync_anchor",
+        "gain_db",
+        "fade_in_ms",
+        "fade_out_ms",
+        "duck_under_dialogue",
+        "status",
+        "review_evidence_path",
+        "rights"
+      ],
+      "properties": {
+        "cue_id": { "type": "string", "minLength": 1 },
+        "track_id": { "type": "string", "minLength": 1 },
+        "asset_id": { "type": "string", "minLength": 1 },
+        "layer": { "enum": ["dialogue", "voiceover", "foley", "atmos", "music", "vfx"] },
+        "path": { "type": "string" },
+        "source_in_ms": { "type": "integer", "minimum": 0 },
+        "source_out_ms": { "type": "integer", "minimum": 0 },
+        "timeline_in_ms": { "type": "integer", "minimum": 0 },
+        "timeline_out_ms": { "type": "integer", "minimum": 0 },
+        "narrative_function": { "type": "string" },
+        "sync_anchor": { "type": "string" },
+        "gain_db": { "type": "number", "minimum": -96, "maximum": 12 },
+        "fade_in_ms": { "type": "integer", "minimum": 0 },
+        "fade_out_ms": { "type": "integer", "minimum": 0 },
+        "duck_under_dialogue": { "type": "boolean" },
+        "status": { "enum": ["planned", "accepted", "structural_simulation", "blocked"] },
+        "review_evidence_path": { "type": "string" },
+        "rights": {
+          "type": "object",
+          "required": ["source_kind", "usage_status", "source_uri", "license_notes"],
+          "properties": {
+            "source_kind": {
+              "enum": ["original", "user_provided", "licensed", "royalty_free", "structural_simulation"]
+            },
+            "usage_status": { "enum": ["pending", "cleared", "restricted", "simulation_only"] },
+            "source_uri": { "type": "string" },
+            "license_notes": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviewState": {
+      "type": "object",
+      "required": ["ai_review", "human_review", "review_note"],
+      "properties": {
+        "ai_review": { "enum": ["pending", "passed", "failed"] },
+        "human_review": { "enum": ["pending", "approved", "rejected"] },
+        "review_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

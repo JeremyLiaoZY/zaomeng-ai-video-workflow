@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/story_hierarchy.schema.json",
+  "title": "Zaomeng Series And Episode Story Hierarchy",
+  "type": "object",
+  "required": [
+    "version",
+    "mode",
+    "series",
+    "current_episode_id",
+    "episodes"
+  ],
+  "properties": {
+    "version": { "const": "zaomeng.story_hierarchy.v1" },
+    "mode": { "enum": ["single", "series"] },
+    "series": {
+      "type": "object",
+      "required": [
+        "series_id",
+        "series_name",
+        "format",
+        "series_bible_path",
+        "master_outline_path",
+        "episode_map_path",
+        "master_outline_revision",
+        "status",
+        "review"
+      ],
+      "properties": {
+        "series_id": { "type": "string", "minLength": 1 },
+        "series_name": { "type": "string", "minLength": 1 },
+        "format": {
+          "enum": [
+            "short_drama",
+            "series_animation",
+            "episodic_commercial",
+            "documentary_series",
+            "single_film",
+            "other"
+          ]
+        },
+        "series_bible_path": { "type": "string", "minLength": 1 },
+        "master_outline_path": { "type": "string", "minLength": 1 },
+        "episode_map_path": { "type": "string", "minLength": 1 },
+        "master_outline_revision": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["draft", "review_pending", "approved", "rework_required", "blocked"]
+        },
+        "review": { "$ref": "#/$defs/reviewState" }
+      },
+      "additionalProperties": false
+    },
+    "current_episode_id": { "type": "string", "minLength": 1 },
+    "episodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_id",
+          "episode_number",
+          "episode_name",
+          "previous_episode_id",
+          "outline_path",
+          "literary_script_path",
+          "source_master_outline_revision",
+          "inheritance_status",
+          "inheritance",
+          "dramatic_contract",
+          "continuity_out",
+          "outline_status",
+          "literary_script_status",
+          "outline_review",
+          "literary_script_review"
+        ],
+        "properties": {
+          "episode_id": { "type": "string", "minLength": 1 },
+          "episode_number": { "type": "integer", "minimum": 1 },
+          "episode_name": { "type": "string", "minLength": 1 },
+          "previous_episode_id": { "type": "string" },
+          "outline_path": { "type": "string", "minLength": 1 },
+          "literary_script_path": { "type": "string", "minLength": 1 },
+          "source_master_outline_revision": { "type": "string", "minLength": 1 },
+          "inheritance_status": { "enum": ["current", "stale_requires_review"] },
+          "inheritance": {
+            "type": "object",
+            "required": [
+              "world_rules",
+              "character_state_in",
+              "planted_clues_in",
+              "required_main_arc_advance",
+              "forbidden_changes"
+            ],
+            "properties": {
+              "world_rules": { "$ref": "#/$defs/stringList" },
+              "character_state_in": { "$ref": "#/$defs/stringList" },
+              "planted_clues_in": { "$ref": "#/$defs/stringList" },
+              "required_main_arc_advance": { "type": "string" },
+              "forbidden_changes": { "$ref": "#/$defs/stringList" }
+            },
+            "additionalProperties": false
+          },
+          "dramatic_contract": {
+            "type": "object",
+            "required": [
+              "episode_goal",
+              "conflict",
+              "irreversible_turn",
+              "reveal",
+              "ending_hook"
+            ],
+            "properties": {
+              "episode_goal": { "type": "string" },
+              "conflict": { "type": "string" },
+              "irreversible_turn": { "type": "string" },
+              "reveal": { "type": "string" },
+              "ending_hook": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "continuity_out": {
+            "type": "object",
+            "required": [
+              "character_state_out",
+              "planted_clues_out",
+              "resolved_clues",
+              "visual_motifs_out",
+              "sound_motifs_out"
+            ],
+            "properties": {
+              "character_state_out": { "$ref": "#/$defs/stringList" },
+              "planted_clues_out": { "$ref": "#/$defs/stringList" },
+              "resolved_clues": { "$ref": "#/$defs/stringList" },
+              "visual_motifs_out": { "$ref": "#/$defs/stringList" },
+              "sound_motifs_out": { "$ref": "#/$defs/stringList" }
+            },
+            "additionalProperties": false
+          },
+          "outline_status": {
+            "enum": ["draft", "review_pending", "approved", "rework_required", "blocked"]
+          },
+          "literary_script_status": {
+            "enum": ["missing", "draft", "review_pending", "approved", "rework_required", "blocked"]
+          },
+          "outline_review": { "$ref": "#/$defs/reviewState" },
+          "literary_script_review": { "$ref": "#/$defs/reviewState" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reviewState": {
+      "type": "object",
+      "required": ["ai_review", "human_review", "review_note"],
+      "properties": {
+        "ai_review": { "enum": ["pending", "passed", "failed"] },
+        "human_review": { "enum": ["pending", "approved", "rejected"] },
+        "review_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

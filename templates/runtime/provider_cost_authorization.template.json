@@ -1,0 +1,18 @@
+{
+  "version": "zaomeng.provider_cost_authorization.v1",
+  "authorization_id": "replace-with-one-time-authorization-id",
+  "status": "draft",
+  "approved_by": "replace-with-human-name",
+  "approved_at": "2026-01-01T00:00:00Z",
+  "valid_until": "2026-01-02T00:00:00Z",
+  "grants": [
+    {
+      "operation": "video_generation",
+      "provider_id": "seedance_2_0",
+      "model": "replace-with-verified-model-id",
+      "max_jobs": 1,
+      "max_attempts": 1,
+      "budget_note": "replace-with-approved-budget-boundary"
+    }
+  ]
+}

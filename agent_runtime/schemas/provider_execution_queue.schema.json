@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider Execution Queue",
+  "type": "object",
+  "required": ["version", "project_id", "active_run_id", "updated_at", "runs", "truth"],
+  "properties": {
+    "version": { "const": "zaomeng.provider_execution_queue.v1" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "active_run_id": { "type": "string", "pattern": "^pexrun_[0-9a-f]{32}$" },
+    "updated_at": { "type": "string", "minLength": 1 },
+    "runs": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "run_id",
+          "project_id",
+          "mode",
+          "terminal_output",
+          "publication_allowed",
+          "provider_calls",
+          "simulation_adapter_calls",
+          "status",
+          "jobs"
+        ],
+        "properties": {
+          "version": { "const": "zaomeng.provider_execution_run.v1" },
+          "run_id": { "type": "string", "pattern": "^pexrun_[0-9a-f]{32}$" },
+          "project_id": { "type": "string", "minLength": 1 },
+          "mode": { "enum": ["real", "simulation"] },
+          "terminal_output": { "const": "reviewable_final_video" },
+          "publication_allowed": { "const": false },
+          "provider_calls": { "type": "integer", "minimum": 0 },
+          "simulation_adapter_calls": { "type": "integer", "minimum": 0 },
+          "status": { "enum": ["blocked", "ready", "running", "waiting_human", "completed", "failed", "cancelled"] },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "job_id",
+                "job_type",
+                "label",
+                "status",
+                "dependencies",
+                "attempt",
+                "attempt_limit",
+                "requires_cost_authorization",
+                "simulation_only",
+                "provider_job_id",
+                "poll_attempts",
+                "poll_limit",
+                "result_path",
+                "result_sha256"
+              ],
+              "properties": {
+                "job_id": { "type": "string", "pattern": "^pexjob_[0-9a-f]{32}$" },
+                "job_type": {
+                  "enum": [
+                    "image_generation",
+                    "video_generation",
+                    "video_review",
+                    "audio_generation",
+                    "audio_review",
+                    "auto_edit",
+                    "technical_qc",
+                    "final_human_review"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "blocked",
+                    "ready",
+                    "waiting_dependency",
+                    "running",
+                    "polling",
+                    "succeeded",
+                    "failed",
+                    "cancelled",
+                    "waiting_human"
+                  ]
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^pexjob_[0-9a-f]{32}$" }
+                },
+                "attempt": { "type": "integer", "minimum": 0 },
+                "attempt_limit": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "requires_cost_authorization": { "type": "boolean" },
+                "simulation_only": { "type": "boolean" },
+                "evidence_classification": { "type": "string" },
+                "provider_job_id": { "type": "string" },
+                "poll_attempts": { "type": "integer", "minimum": 0 },
+                "poll_limit": { "type": "integer", "minimum": 1 },
+                "result_path": { "type": "string" },
+                "result_sha256": { "type": "string", "pattern": "^$|^[0-9a-f]{64}$" },
+                "review_classification": { "type": "string" },
+                "grants_approval": { "type": "boolean" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "truth": {
+      "type": "object",
+      "required": [
+        "provider_calls",
+        "simulation_adapter_calls",
+        "paid_operations_executed",
+        "publication_allowed",
+        "prepare_only"
+      ],
+      "properties": {
+        "provider_calls": { "type": "integer", "minimum": 0 },
+        "simulation_adapter_calls": { "type": "integer", "minimum": 0 },
+        "paid_operations_executed": { "type": "boolean" },
+        "publication_allowed": { "const": false },
+        "prepare_only": { "type": "boolean" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

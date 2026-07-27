@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/evolution_test_evidence.schema.json",
+  "title": "Evolution Test Evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_type",
+    "evidence_id",
+    "candidate_id",
+    "layer",
+    "status",
+    "evidence",
+    "recorded_at",
+    "grants_approval"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "record_type": { "const": "test_evidence" },
+    "evidence_id": { "type": "string", "pattern": "^EVE-" },
+    "candidate_id": { "type": "string", "pattern": "^EVC-" },
+    "layer": { "enum": ["structural", "semantic", "real_project"] },
+    "status": { "enum": ["passed", "failed", "not_applicable"] },
+    "evidence": { "type": "string", "minLength": 1 },
+    "command": { "type": "string" },
+    "recorded_at": { "type": "string" },
+    "grants_approval": { "const": false }
+  },
+  "additionalProperties": false
+}

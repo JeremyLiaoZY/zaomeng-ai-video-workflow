@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "summary", "passed_checks", "blocking_issues", "rework_direction", "visible_state", "matched", "deviations", "root_cause", "preserve", "patch_scope"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["approved", "rejected"]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "passed_checks": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500},
+      "maxItems": 6
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500},
+      "maxItems": 6
+    },
+    "rework_direction": {
+      "type": "string",
+      "maxLength": 1800
+    },
+    "visible_state": {
+      "type": "string",
+      "maxLength": 1800
+    },
+    "matched": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500},
+      "maxItems": 8
+    },
+    "deviations": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500},
+      "maxItems": 8
+    },
+    "root_cause": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "preserve": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500},
+      "maxItems": 8
+    },
+    "patch_scope": {
+      "type": "string",
+      "maxLength": 1200
+    }
+  }
+}

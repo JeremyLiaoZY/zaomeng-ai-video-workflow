@@ -1,0 +1,39 @@
+{
+  "version": "2.0",
+  "project_name": "",
+  "reference_index_path": "01_assets/reference-index.md",
+  "items": [
+    {
+      "audio_id": "audio-001",
+      "layer": "dialogue",
+      "content": "",
+      "speaker": "",
+      "delivery": "",
+      "mouth_visibility": "visible",
+      "voice_id": "",
+      "voice_lock": "",
+      "reference_dimensions": [],
+      "cue_id": "",
+      "track_id": "",
+      "source_in_ms": 0,
+      "source_out_ms": 0,
+      "timeline_in_ms": 0,
+      "timeline_out_ms": 0,
+      "gain_db": 0,
+      "fade_in_ms": 0,
+      "fade_out_ms": 0,
+      "duck_under_dialogue": false,
+      "rights_status": "pending",
+      "license_notes": "",
+      "upload_ref": "",
+      "prompt_source": "03_audio/dialogue.md",
+      "generator": "",
+      "duration_seconds": 0,
+      "used_in": [],
+      "output_path": "03_audio/audio-001.mp3",
+      "status": "pending",
+      "reason_if_blocked": "",
+      "review_notes": ""
+    }
+  ]
+}

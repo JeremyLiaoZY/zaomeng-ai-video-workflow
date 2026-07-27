@@ -1,0 +1,4 @@
+interface:
+  display_name: "参考反推与复刻"
+  short_description: "把参考图或视频转成可验收可迭代的原创生成约束与完整提示词"
+  default_prompt: "Use $reference-reconstruction to analyze this reference, choose the correct generation route, preserve its dominant skeleton, and return the requested complete prompt or repair delta."

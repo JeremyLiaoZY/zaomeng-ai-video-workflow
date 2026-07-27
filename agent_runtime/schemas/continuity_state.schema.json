@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shot Continuity State",
+  "type": "object",
+  "required": [
+    "shot_id",
+    "scene_id",
+    "time_of_day",
+    "camera",
+    "space",
+    "characters",
+    "props",
+    "state_dependencies",
+    "composition_dependencies",
+    "lighting",
+    "audio_tail",
+    "visual_tail",
+    "next_shot_handoff"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "pattern": "^shot_[0-9]{3,}$"
+    },
+    "scene_id": {
+      "type": "string"
+    },
+    "time_of_day": {
+      "type": "string"
+    },
+    "camera": {
+      "type": "object",
+      "required": ["shot_size", "angle", "movement", "screen_direction", "lens_feel"],
+      "additionalProperties": false,
+      "properties": {
+        "shot_size": {"type": "string"},
+        "angle": {"type": "string"},
+        "movement": {"type": "string"},
+        "screen_direction": {"type": "string"},
+        "lens_feel": {"type": "string"}
+      }
+    },
+    "space": {
+      "type": "object",
+      "required": ["location", "entry_exit_points", "dominant_axis", "layout_notes"],
+      "additionalProperties": false,
+      "properties": {
+        "location": {"type": "string"},
+        "entry_exit_points": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "dominant_axis": {"type": "string"},
+        "layout_notes": {"type": "string"}
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "position",
+          "facing",
+          "pose_end",
+          "emotion_end",
+          "gaze_target",
+          "costume_state",
+          "makeup_hair_state",
+          "held_props"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "position": {"type": "string"},
+          "facing": {"type": "string"},
+          "pose_end": {"type": "string"},
+          "emotion_end": {"type": "string"},
+          "gaze_target": {"type": "string"},
+          "costume_state": {"type": "string"},
+          "makeup_hair_state": {"type": "string"},
+          "held_props": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "position", "holder", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "position": {"type": "string"},
+          "holder": {"type": "string"},
+          "state": {"type": "string"}
+        }
+      }
+    },
+    "state_dependencies": {
+      "type": "object",
+      "required": ["character_state_variants", "scene_state_variants", "prop_state_variants"],
+      "additionalProperties": false,
+      "properties": {
+        "character_state_variants": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "scene_state_variants": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "prop_state_variants": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "composition_dependencies": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "lighting": {
+      "type": "object",
+      "required": ["key_direction", "contrast", "color_temperature", "special_notes"],
+      "additionalProperties": false,
+      "properties": {
+        "key_direction": {"type": "string"},
+        "contrast": {"type": "string"},
+        "color_temperature": {"type": "string"},
+        "special_notes": {"type": "string"}
+      }
+    },
+    "audio_tail": {
+      "type": "object",
+      "required": ["dialogue_tail", "sfx_tail", "music_state", "silence_state"],
+      "additionalProperties": false,
+      "properties": {
+        "dialogue_tail": {"type": "string"},
+        "sfx_tail": {"type": "string"},
+        "music_state": {"type": "string"},
+        "silence_state": {"type": "string"}
+      }
+    },
+    "visual_tail": {
+      "type": "object",
+      "required": ["last_frame_summary", "dominant_focus", "unfinished_action", "continuation_hook"],
+      "additionalProperties": false,
+      "properties": {
+        "last_frame_summary": {"type": "string"},
+        "dominant_focus": {"type": "string"},
+        "unfinished_action": {"type": "string"},
+        "continuation_hook": {"type": "string"}
+      }
+    },
+    "next_shot_handoff": {
+      "type": "object",
+      "required": ["must_keep", "can_change", "next_first_frame_goal"],
+      "additionalProperties": false,
+      "properties": {
+        "must_keep": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "can_change": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "next_first_frame_goal": {"type": "string"}
+      }
+    }
+  }
+}

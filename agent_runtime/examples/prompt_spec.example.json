@@ -1,0 +1,56 @@
+{
+  "project_id": "proj_demo_seq",
+  "clip_id": "clip_002",
+  "prompt_version": "v1",
+  "sequence_relation": "seamless_continuation",
+  "generation_mode": "extend_forward",
+  "target_video_ref": "@视频1",
+  "reference_refs": [],
+  "uploaded_references": [
+    {
+      "upload_ref": "@视频1",
+      "kind": "video",
+      "confirmed_uploaded": true,
+      "source_path": "04_videos/clip_001_accepted.mp4",
+      "role": "被延长的已接受源视频",
+      "authority": "人物、场景、动作尾态和原声音轨"
+    }
+  ],
+  "reference_bindings": [],
+  "output_mode": "AUTO",
+  "shot_skeleton_source": "EXISTING_STORYBOARD",
+  "reference_roles": ["@视频1 source_clip"],
+  "shot_plan": [
+    {
+      "shot_number": 1,
+      "camera": "固定中景",
+      "opening_state": "人物已经走到门边，身体前倾",
+      "action": "人物听见异响后停步并看向门口",
+      "performance": "呼吸短暂停住，视线先于头部转向门口",
+      "physics": "前脚先停，后脚再收住重心",
+      "end_state": "人物停在门前，视线锁定门缝",
+      "sound_layers": {
+        "atmos": ["冷白走廊低频环境声"],
+        "foley": ["鞋底停步声", "门后轻微异响"]
+      }
+    }
+  ],
+  "sound_layers": {
+    "dialogue": [], "voiceover": [], "foley": [], "atmos": [], "music": [], "vfx": [], "subtitles": []
+  },
+  "opening_state_source": "observed_end_state",
+  "current_clip_action": "门后异响出现，人物停住并看向门口",
+  "endpoint": "停在门前，声音尾巴悬住",
+  "state_variant_dependencies": {
+    "character_state_variants": ["char-001_state-breathless.md"],
+    "location_state_variants": ["scene-001_state-door-ajar.md"],
+    "prop_state_variants": []
+  },
+  "composition_keyframe_dependencies": ["comp-001_hall-stop.md"],
+  "first_frame_goal": "接住上一镜前倾走姿和门口方向",
+  "last_frame_goal": "收在停住并看向门口",
+  "continuity_handoff_note": "下一镜继续压住门后的异响",
+  "completed_beat_exclusions": ["beat_001"],
+  "reserved_future_exclusions": [],
+  "natural_language_prompt": "冷白走廊顶光下，她身体前倾走到门边，听见门后异响后脚步顿住，视线转向画左前方的门。"
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedance Prompt Specification",
+  "type": "object",
+  "required": [
+    "project_id",
+    "clip_id",
+    "prompt_version",
+    "sequence_relation",
+    "generation_mode",
+    "output_mode",
+    "shot_skeleton_source",
+    "reference_roles",
+    "opening_state_source",
+    "current_clip_action",
+    "endpoint",
+    "state_variant_dependencies",
+    "composition_keyframe_dependencies",
+    "first_frame_goal",
+    "last_frame_goal",
+    "continuity_handoff_note",
+    "completed_beat_exclusions",
+    "reserved_future_exclusions",
+    "natural_language_prompt"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "clip_id": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "sequence_relation": { "enum": ["standalone", "sequence_first_clip", "seamless_continuation", "intentional_next_shot", "bridge_between_known_states", "repair_tail", "reanchor_after_drift"] },
+    "transition_strategy": { "enum": ["sequence_start", "continuous_action", "elliptical_cut", "match_action_cut", "reaction_cut", "insert_cut", "sound_bridge", "occlusion_transition", "scene_cut", "known_state_bridge", "reanchor"] },
+    "transition_reason": { "type": "string" },
+    "continuity_source_state": { "type": "object" },
+    "generation_mode": {
+      "enum": ["text_to_video", "image_to_video", "multi_reference", "video_edit", "extend_forward", "extend_backward", "action_reference", "camera_reference", "audio_reference", "combination"]
+    },
+    "target_video_ref": { "type": "string", "pattern": "^$|^@视频[1-9][0-9]*$" },
+    "reference_refs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^@(图片|视频|音频)[1-9][0-9]*$" },
+      "uniqueItems": true
+    },
+    "uploaded_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["upload_ref", "kind", "confirmed_uploaded"],
+        "properties": {
+          "upload_ref": { "type": "string", "pattern": "^@(图片|视频|音频)[1-9][0-9]*$" },
+          "kind": { "enum": ["image", "video", "audio"] },
+          "confirmed_uploaded": { "const": true },
+          "source_path": { "type": "string" },
+          "role": { "type": "string" },
+          "authority": { "type": "string" }
+        }
+      }
+    },
+    "reference_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "upload_ref", "authority"],
+        "properties": {
+          "asset_id": { "type": "string", "minLength": 1 },
+          "upload_ref": { "type": "string", "pattern": "^@(图片|视频|音频)[1-9][0-9]*$" },
+          "authority": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "output_mode": { "enum": ["AUTO", "GENERAL", "HUMAN_FINE"] },
+    "shot_skeleton_source": { "enum": ["USER_SPECIFIED", "EXISTING_STORYBOARD", "REFERENCE_VIDEO", "AI_DIRECTOR"] },
+    "shot_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_number", "action"],
+        "properties": {
+          "shot_number": { "type": "integer", "minimum": 1 },
+          "camera": { "type": "string" },
+          "opening_state": { "type": "string" },
+          "action": { "type": "string", "minLength": 1 },
+          "performance": { "type": "string" },
+          "physics": { "type": "string" },
+          "end_state": { "type": "string" },
+          "sound_layers": { "type": "object" }
+        }
+      }
+    },
+    "sound_layers": {
+      "type": "object",
+      "properties": {
+        "dialogue": { "type": "array" },
+        "voiceover": { "type": "array" },
+        "foley": { "type": "array" },
+        "atmos": { "type": "array" },
+        "music": { "type": "array" },
+        "vfx": { "type": "array" },
+        "subtitles": { "type": "array" }
+      }
+    },
+    "reference_roles": { "type": "array" },
+    "opening_state_source": { "enum": ["planned_start_state", "observed_end_state", "director_inferred_start", "user_supplied_final_frame", "source_clip"] },
+    "current_clip_action": { "type": "string" },
+    "endpoint": { "type": "string" },
+    "state_variant_dependencies": {
+      "type": "object",
+      "required": ["character_state_variants", "location_state_variants", "prop_state_variants"],
+      "properties": {
+        "character_state_variants": { "type": "array", "items": { "type": "string" } },
+        "location_state_variants": { "type": "array", "items": { "type": "string" } },
+        "prop_state_variants": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "composition_keyframe_dependencies": { "type": "array", "items": { "type": "string" } },
+    "first_frame_goal": { "type": "string" },
+    "last_frame_goal": { "type": "string" },
+    "continuity_handoff_note": { "type": "string" },
+    "completed_beat_exclusions": { "type": "array", "items": { "type": "string" } },
+    "reserved_future_exclusions": { "type": "array", "items": { "type": "string" } },
+    "natural_language_prompt": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "shot_id": "shot_001",
+  "scene_id": "",
+  "time_of_day": "",
+  "camera": {
+    "shot_size": "",
+    "angle": "",
+    "movement": "",
+    "screen_direction": "",
+    "lens_feel": "",
+    "camera_role": "",
+    "physical_rig": "",
+    "foreground_layers": "",
+    "parallax_source": "",
+    "motion_energy": "",
+    "camera_start": "",
+    "camera_end": "",
+    "camera_decision": "",
+    "camera_reason": "",
+    "path_beats": [],
+    "primary_move": "",
+    "auxiliary_moves": [],
+    "speed_curve": "",
+    "focus_plan": "",
+    "occlusion_plan": "",
+    "reveal_nodes": "",
+    "end_composition": "",
+    "edit_interface": "",
+    "sound_perspective": ""
+  },
+  "space": {
+    "location": "",
+    "entry_exit_points": [],
+    "dominant_axis": "",
+    "layout_notes": ""
+  },
+  "characters": [
+    {
+      "id": "",
+      "display_name": "",
+      "position": "",
+      "facing": "",
+      "pose_end": "",
+      "emotion_end": "",
+      "gaze_target": "",
+      "costume_state": "",
+      "makeup_hair_state": "",
+      "held_props": []
+    }
+  ],
+  "props": [
+    {
+      "id": "",
+      "name": "",
+      "position": "",
+      "holder": "",
+      "state": ""
+    }
+  ],
+  "state_dependencies": {
+    "character_state_variants": [],
+    "scene_state_variants": [],
+    "prop_state_variants": []
+  },
+  "composition_dependencies": [],
+  "lighting": {
+    "key_direction": "",
+    "contrast": "",
+    "color_temperature": "",
+    "special_notes": ""
+  },
+  "audio_tail": {
+    "dialogue_tail": "",
+    "sfx_tail": "",
+    "music_state": "",
+    "silence_state": ""
+  },
+  "visual_tail": {
+    "last_frame_summary": "",
+    "dominant_focus": "",
+    "unfinished_action": "",
+    "continuation_hook": ""
+  },
+  "next_shot_handoff": {
+    "must_keep": [],
+    "can_change": [],
+    "next_first_frame_goal": ""
+  }
+}

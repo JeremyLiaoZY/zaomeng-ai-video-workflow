@@ -1,0 +1,165 @@
+{
+  "project_name": "birthday_wish_mvp",
+  "scene_id": "scene_001",
+  "location": "老家餐厅，圆桌靠窗，墙上贴着褪色的生日照片",
+  "time_of_day": "夜晚",
+  "dominant_axis": "窗户到餐桌的横向轴线",
+  "lighting": {
+    "key_direction": "餐桌上方暖色吊灯，从画面左上方落下",
+    "contrast": "柔和低反差",
+    "color_temperature": "暖黄",
+    "special_notes": "窗外是偏冷的蓝色夜光，和室内暖光形成轻微对比"
+  },
+  "characters": [
+    {
+      "id": "char_girl",
+      "display_name": "小女孩",
+      "costume_state": "浅色睡衣，袖口有蛋糕奶油",
+      "makeup_hair_state": "自然童年状态，额前碎发微乱"
+    },
+    {
+      "id": "char_mother",
+      "display_name": "妈妈",
+      "costume_state": "家居针织衫，袖口藏着掉色的染发喷雾",
+      "makeup_hair_state": "粉底略厚，发根有遮不住的白色"
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_wish_paper",
+      "name": "生日愿望纸",
+      "state": "对折两次，边角沾着一点奶油"
+    },
+    {
+      "id": "prop_hair_spray",
+      "name": "掉色的染发喷雾",
+      "state": "瓶身有磨损，喷嘴旁留着黑色痕迹"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "beat": "小女孩闭眼许愿，以为自己能让妈妈永远年轻。",
+      "camera": {
+        "shot_size": "中近景",
+        "angle": "儿童视角略仰",
+        "movement": "轻微推近",
+        "screen_direction": "小女孩在画面右侧看向左侧妈妈",
+        "lens_feel": "浅景深，背景生日照片轻微虚化"
+      },
+      "characters": [
+        {
+          "id": "char_girl",
+          "display_name": "小女孩",
+          "position": "餐桌右侧椅子上，身体前倾靠近蛋糕",
+          "facing": "面向画面左侧的妈妈",
+          "pose_end": "双手合十后松开，把愿望纸推向妈妈",
+          "emotion_end": "天真确信，眼睛还亮着",
+          "gaze_target": "妈妈的脸",
+          "held_props": ["prop_wish_paper"]
+        },
+        {
+          "id": "char_mother",
+          "display_name": "妈妈",
+          "position": "餐桌左侧，半蹲在孩子视线高度",
+          "facing": "面向小女孩",
+          "pose_end": "一只手接愿望纸，另一只手把染发喷雾往袖口里藏",
+          "emotion_end": "笑意撑着，疲惫被压住",
+          "gaze_target": "小女孩的眼睛",
+          "held_props": ["prop_hair_spray"]
+        }
+      ],
+      "props": [
+        {
+          "id": "prop_wish_paper",
+          "name": "生日愿望纸",
+          "position": "小女孩手边，镜头尾部被推到妈妈手心",
+          "holder": "char_mother",
+          "state": "对折两次，边角沾着奶油"
+        },
+        {
+          "id": "prop_hair_spray",
+          "name": "掉色的染发喷雾",
+          "position": "妈妈左袖口内侧，露出一点黑色瓶盖",
+          "holder": "char_mother",
+          "state": "被匆忙藏起，喷嘴旁有黑色痕迹"
+        }
+      ],
+      "audio_tail": {
+        "dialogue_tail": "小女孩很轻地说：“妈妈会一直年轻，对吧？”",
+        "sfx_tail": "蜡烛火苗轻响",
+        "music_state": "钢琴单音保持",
+        "silence_state": "妈妈回答前有半秒停顿"
+      },
+      "visual_tail": {
+        "last_frame_summary": "妈妈接过愿望纸，袖口里的染发喷雾露出一角",
+        "dominant_focus": "愿望纸和妈妈袖口",
+        "unfinished_action": "妈妈还没来得及把喷雾完全藏住",
+        "continuation_hook": "下一镜可以从成年后的她发现同一张愿望纸或同一瓶喷雾承接"
+      },
+      "next_shot_handoff": {
+        "must_keep": ["prop_wish_paper", "prop_hair_spray", "室内暖光与窗外冷光对比", "妈妈遮掩衰老的动作"],
+        "can_change": ["小女孩年龄", "餐桌布置", "镜头景别"],
+        "next_first_frame_goal": "成年后的女儿重新看见愿望纸和掉色喷雾，明白愿望是父母替她实现的"
+      }
+    },
+    {
+      "shot_id": "shot_002",
+      "beat": "成年后的女儿收拾旧物，发现愿望纸和染发喷雾，终于明白自己没有超能力。",
+      "camera": {
+        "shot_size": "近景",
+        "angle": "平视",
+        "movement": "从旧抽屉缓慢移到她的脸",
+        "screen_direction": "女儿仍在画面右侧，视线落向左下方旧物",
+        "lens_feel": "浅景深，手中旧物清晰，背景母亲照片虚化"
+      },
+      "characters": [
+        {
+          "id": "char_girl",
+          "display_name": "成年后的女儿",
+          "position": "餐桌右侧旧椅子旁，半蹲在抽屉前",
+          "facing": "面向画面左下方的抽屉",
+          "pose_end": "把愿望纸重新对折，放到染发喷雾旁边，没有再许愿",
+          "emotion_end": "安静接受，眼眶红但没有哭出声",
+          "gaze_target": "愿望纸和染发喷雾",
+          "costume_state": "深色针织衫，袖口被她攥出皱褶",
+          "makeup_hair_state": "成年女性自然妆，发丝被窗风轻轻带动",
+          "held_props": ["prop_wish_paper"]
+        }
+      ],
+      "props": [
+        {
+          "id": "prop_wish_paper",
+          "name": "生日愿望纸",
+          "position": "成年女儿掌心，镜头尾部被放回抽屉",
+          "holder": "char_girl",
+          "state": "纸边泛黄，奶油痕迹变成浅色斑点"
+        },
+        {
+          "id": "prop_hair_spray",
+          "name": "掉色的染发喷雾",
+          "position": "抽屉左侧，靠着旧照片",
+          "holder": "",
+          "state": "瓶身磨损更明显，黑色痕迹已经干裂"
+        }
+      ],
+      "audio_tail": {
+        "dialogue_tail": "成年后的女儿低声说：“这次我不许愿了。”",
+        "sfx_tail": "抽屉轻轻合上",
+        "music_state": "钢琴单音落下后留白",
+        "silence_state": "结尾保留一秒安静"
+      },
+      "visual_tail": {
+        "last_frame_summary": "她把愿望纸和染发喷雾并排放回抽屉，慢慢合上",
+        "dominant_focus": "抽屉缝隙里的愿望纸边角",
+        "unfinished_action": "她的手停在抽屉把手上，没有立刻离开",
+        "continuation_hook": "可以接配音或黑场余音，表达独自面对离别"
+      },
+      "next_shot_handoff": {
+        "must_keep": ["prop_wish_paper", "prop_hair_spray", "成年女儿不再许愿的动作", "安静接受的情绪余波"],
+        "can_change": ["场景可进入母亲房间或窗边", "声音可转为旁白"],
+        "next_first_frame_goal": "延续她已经明白真相后的安静告别"
+      }
+    }
+  ]
+}

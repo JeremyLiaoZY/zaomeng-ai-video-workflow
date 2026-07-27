@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/evolution_candidate.schema.json",
+  "title": "Governed Evolution Candidate",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_type",
+    "candidate_id",
+    "title",
+    "domain",
+    "hypothesis",
+    "proposed_home",
+    "alternatives",
+    "tests",
+    "score",
+    "human_approval_required",
+    "automatic_application_allowed"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "record_type": { "const": "candidate" },
+    "candidate_id": { "type": "string", "pattern": "^EVC-[A-Za-z0-9_-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "hypothesis": { "type": "string", "minLength": 1 },
+    "proposed_home": {
+      "enum": ["skill", "knowledge", "source_registry", "experiment"]
+    },
+    "target_files": { "type": "array", "items": { "type": "string" } },
+    "signal_refs": { "type": "array" },
+    "source_refs": { "type": "array" },
+    "sample_refs": { "type": "array" },
+    "alternatives": { "type": "array", "minItems": 2 },
+    "tests": {
+      "type": "array",
+      "contains": { "type": "object", "properties": { "layer": { "const": "structural" } } }
+    },
+    "score": {
+      "type": "object",
+      "required": ["total", "priority", "risk", "approval_effect"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "priority": { "enum": ["low", "medium", "high"] },
+        "risk": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "approval_effect": { "const": "none" }
+      }
+    },
+    "human_approval_required": { "const": true },
+    "automatic_application_allowed": { "const": false }
+  },
+  "additionalProperties": true
+}

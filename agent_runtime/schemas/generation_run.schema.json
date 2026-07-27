@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIGC Generation Run Record",
+  "type": "object",
+  "required": [
+    "run_id", "project_id", "clip_id", "attempt_index", "created_at",
+    "surface", "prompt_version", "input_mode", "reference_tags",
+    "change_kind", "changed_variable", "attempt_budget", "good_enough_criteria",
+    "result_status", "review_route", "is_synthetic_fixture"
+  ],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "clip_id": {"type": "string", "minLength": 1},
+    "attempt_index": {"type": "integer", "minimum": 1},
+    "created_at": {"type": "string", "minLength": 1},
+    "surface": {"type": "string", "minLength": 1},
+    "prompt_version": {"type": "string", "minLength": 1},
+    "input_mode": {"type": "string", "minLength": 1},
+    "reference_tags": {"type": "array", "items": {"type": "string"}},
+    "previous_run_id": {"type": ["string", "null"]},
+    "take_id": {"type": ["string", "null"]},
+    "variation_id": {"type": ["string", "null"]},
+    "selection_criterion": {"type": "string"},
+    "change_kind": {"enum": ["baseline", "seed_only", "prompt_clause", "reference", "mode", "decomposition", "post_only"]},
+    "changed_variable": {"type": "string", "minLength": 1},
+    "failure_signature": {"type": "string"},
+    "attempt_budget": {"type": "integer", "minimum": 1},
+    "good_enough_criteria": {"type": "string", "minLength": 1},
+    "result_status": {"enum": ["not_run_fixture", "planned", "submitted", "generated", "reviewed", "accepted", "rejected"]},
+    "review_route": {"enum": ["pending", "KEEP", "POST", "IMAGE_EDIT", "REROLL", "REWRITE", "REBUILD"]},
+    "evidence": {"type": "string"},
+    "is_synthetic_fixture": {"type": "boolean"},
+    "output_path": {"type": ["string", "null"]}
+  }
+}

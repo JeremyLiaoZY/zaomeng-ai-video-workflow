@@ -1,0 +1,31 @@
+{
+  "project_id": "proj_demo_seq",
+  "clip_id": "clip_002",
+  "take_id": "take_001",
+  "generation_run_id": null,
+  "source_status": "generated",
+  "verdict": "accepted",
+  "repair_route": "KEEP",
+  "observed_start_state": {
+    "pose": "前倾走姿"
+  },
+  "observed_end_state": {
+    "pose": "停住并看向门口"
+  },
+  "confirmed_state_variant_dependencies": {
+    "character_state_variants": ["char-001_state-breathless.md"],
+    "location_state_variants": ["scene-001_state-door-ajar.md"],
+    "prop_state_variants": []
+  },
+  "confirmed_composition_keyframe_dependencies": ["comp-001_hall-stop.md"],
+  "completed_beats": ["beat_002"],
+  "incomplete_beats": [],
+  "unexpected_completed_beats": [],
+  "continuity_breaks": [],
+  "accepted_deviations": [],
+  "recommended_state_variant_updates": [],
+  "recommended_composition_updates": [],
+  "observation_confidence": "high",
+  "uncertainties": [],
+  "requires_user_confirmation": false
+}

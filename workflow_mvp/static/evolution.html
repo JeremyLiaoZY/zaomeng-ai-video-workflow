@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>造梦舱 · 演化中心</title>
+    <link rel="stylesheet" href="/static/evolution.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">造</span>
+        <div>
+          <strong>演化中心</strong>
+          <span>证据、测试、审批与版本</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="truth-pill" class="truth-pill">不会自动应用规则</span>
+        <button id="refresh-btn" class="button">刷新</button>
+        <a class="button primary" href="/">返回工作台</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="summary" aria-labelledby="summary-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">GOVERNED EVOLUTION</span>
+            <h1 id="summary-title">每一次升级都要说得清、测得过、退得回</h1>
+          </div>
+          <p>优先级、证据就绪度和变更风险分别判断；批准绑定当前候选与证据，也不会直接修改规则。</p>
+        </div>
+        <div id="summary-grid" class="summary-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="candidate-column" aria-label="演化候选">
+          <div class="column-head">
+            <div>
+              <span class="eyebrow">CANDIDATES</span>
+              <h2>候选队列</h2>
+            </div>
+            <span id="candidate-count" class="count">0</span>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+        </aside>
+
+        <section id="detail-panel" class="detail-panel" aria-live="polite">
+          <div class="empty-state">
+            <strong>正在读取真实演化记录</strong>
+            <span>候选、来源、样本、测试和裁决均来自仓库文件。</span>
+          </div>
+        </section>
+
+        <aside class="evidence-column">
+          <section class="side-section">
+            <div class="column-head compact">
+              <div>
+                <span class="eyebrow">SOURCES</span>
+                <h2>权威来源</h2>
+              </div>
+            </div>
+            <div id="source-list" class="source-list"></div>
+          </section>
+          <section class="side-section">
+            <div class="column-head compact">
+              <div>
+                <span class="eyebrow">VERSIONS</span>
+                <h2>版本与回滚证据</h2>
+              </div>
+            </div>
+            <div id="version-list" class="version-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <script src="/static/evolution.js"></script>
+  </body>
+</html>

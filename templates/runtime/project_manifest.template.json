@@ -1,0 +1,168 @@
+{
+  "project_id": "project_001",
+  "project_name": "",
+  "series_id": "series_001",
+  "series_name": "",
+  "episode_id": "EP01",
+  "episode_number": 1,
+  "episode_name": "第1集",
+  "status": "draft",
+  "current_stage": "script_breakdown",
+  "pipeline": {
+    "workflow_mode": "manual_render",
+    "entry_stage": "auto",
+    "resolved_entry_stage": "",
+    "script_source_mode": "",
+    "sequence_state_mode": "auto",
+    "sequence_state_enabled": false,
+    "render_strategy": "auto",
+    "generation_unit_count": 0,
+    "internal_shot_count": 0
+  },
+  "source_script_path": "",
+  "reference_index_path": "01_assets/reference-index.md",
+  "targets": {
+    "models": ["seedance_2_0"],
+    "aspect_ratio": "9:16",
+    "language": "zh-CN"
+  },
+  "stage_outputs": {
+    "project_configuration_draft": "00_script/project_configuration_draft.md",
+    "style_look_sound_bible": "00_script/style_look_sound_bible.json",
+    "compliance_profile": "00_script/compliance_profile.json",
+    "series_bible": "00_script/series_bible.md",
+    "master_series_outline": "00_script/master_series_outline.md",
+    "episode_map": "00_script/episode_map.md",
+    "episode_outline": "00_script/episode_outline.md",
+    "literary_script": "00_script/script.md",
+    "story_packet": "00_script/story_packet.md",
+    "shot_packet": "02_shots/shot_packet.md",
+    "asset_packet": "01_assets/asset_packet.md",
+    "composition_keyframe_packet": "01_assets/composition_keyframe_packet.md",
+    "skill_packet": "01_assets/skills/skill_packet.md",
+    "keyframe_packet": "02_shots/keyframe_packet.md",
+    "video_packet": "04_exports/video_packet.md",
+    "full_prompt_pack": "04_exports/full_prompt_pack.md"
+  },
+  "manifests": {
+    "asset_library_manifest": "01_assets/asset_library_manifest.json",
+    "render_manifest": "01_assets/render_manifest.json",
+    "audio_manifest": "03_audio/audio_manifest.json",
+    "audio_cue_sheet": "03_audio/audio_cue_sheet.json",
+    "voice_bible": "03_audio/voice_bible.json",
+    "story_hierarchy": "05_runtime/story_hierarchy.json",
+    "ability_registry": "01_assets/skills/ability_registry.json",
+    "episode_loadout": "01_assets/skills/episode_loadout.json",
+    "scene_ability_budget": "01_assets/skills/scene_ability_budget.json",
+    "reference_analysis_registry": "01_assets/references/reference_analysis_registry.json",
+    "video_manifest": "04_videos/video_manifest.json",
+    "sequence_project_state": "05_runtime/sequence_project_state.json",
+    "current_clip_contract": "05_runtime/clip_contract.json",
+    "current_prompt_spec": "05_runtime/prompt_spec.json",
+    "current_take_review": "05_runtime/take_review.json",
+    "generation_runs": "05_runtime/generation_runs.jsonl",
+    "auto_edit_job": "05_runtime/auto_edit_job.json",
+    "edit_plan": "05_runtime/edit_plan.json",
+    "auto_edit_render_report": "05_runtime/auto_edit_render_report.json",
+    "review_request": "05_runtime/review_request.md",
+    "review_verdict": "05_runtime/review_verdict.json",
+    "human_review_record": "05_runtime/human_review.md"
+  },
+  "delivery": {
+    "checklist": "06_delivery/delivery_checklist.md",
+    "scope": "render_handoff",
+    "status": "draft"
+  },
+  "review_gates": {
+    "development_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "literary_script_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "story_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "asset_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "shot_keyframe_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "video_delivery_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "final_edit_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    },
+    "audio_post_packet": {
+      "validation_pass": "pending",
+      "semantic_ai_review": "pending",
+      "ai_review": "pending",
+      "human_review": "pending"
+    }
+  },
+  "workbench_records": [
+    {
+      "record_id": "series_bible",
+      "label": "系列圣经",
+      "description": "世界规则、人物总弧与全系列约束",
+      "path": "00_script/series_bible.md"
+    },
+    {
+      "record_id": "master_outline",
+      "label": "系列总大纲",
+      "description": "主线、分集地图、伏笔回收与最终方向",
+      "path": "00_script/master_series_outline.md"
+    },
+    {
+      "record_id": "episode_outline",
+      "label": "当前集大纲",
+      "description": "本集目标、冲突、揭示、情绪曲线与结尾钩子",
+      "path": "00_script/episode_outline.md"
+    },
+    {
+      "record_id": "literary_script",
+      "label": "当前集文学剧本",
+      "description": "在集大纲通过后形成的正式文学剧本",
+      "path": "00_script/script.md"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_id": "EP01",
+      "episode_number": 1,
+      "episode_name": "第1集",
+      "outline_path": "00_script/episode_outline.md",
+      "literary_script_path": "00_script/script.md",
+      "source_master_outline_revision": "r1",
+      "outline_status": "draft",
+      "literary_script_status": "missing",
+      "script_path": "00_script/script.md",
+      "shots": []
+    }
+  ],
+  "blocking_issues": [],
+  "last_updated": ""
+}

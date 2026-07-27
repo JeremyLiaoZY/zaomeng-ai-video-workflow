@@ -1,0 +1,95 @@
+{
+  "analysis_contract_version": "1.1",
+  "reference_analysis_id": "ref-001",
+  "status": "draft",
+  "analysis_kind": "image_reference",
+  "reference_route": "ANALYSIS_ONLY_TEXT_GENERATION",
+  "output_mode": "ANALYSIS_PLUS_PROMPT",
+  "source": {
+    "source_type": "image",
+    "source_file": "",
+    "rights_status": "unknown",
+    "authorized_use": ""
+  },
+  "user_intent": {
+    "preserve": [],
+    "change": [],
+    "prohibit": []
+  },
+  "observable_analysis": {
+    "subject_facts": "",
+    "subject_geometry_and_identity": "",
+    "composition": "",
+    "scale_cues": "",
+    "spatial_layers": "",
+    "camera": "",
+    "lighting": "",
+    "palette": "",
+    "materials": "",
+    "atmosphere": "",
+    "temporal_path": ""
+  },
+  "dimension_priorities": {
+    "composition": "P0",
+    "subject_geometry_and_identity": "P0",
+    "spatial_topology": "P0",
+    "camera": "P1",
+    "lighting": "P1",
+    "color": "P1",
+    "material_and_texture": "P2",
+    "atmosphere_and_visual_treatment": "P1",
+    "action_rhythm_and_time": "NOT_OBSERVABLE"
+  },
+  "dominant_skeleton": {
+    "visual_hierarchy": {
+      "first": "",
+      "second": "",
+      "frame": ""
+    },
+    "subjects": {
+      "count": "",
+      "nearest_scale": "",
+      "distribution": ""
+    },
+    "topology": {
+      "enclosure": "",
+      "layers": "",
+      "occlusion": ""
+    },
+    "camera": {
+      "viewpoint": ""
+    },
+    "light": {
+      "distribution": ""
+    }
+  },
+  "transferable_dimensions": [],
+  "transferable_rules": [],
+  "non_transferable_dimensions": [
+    "source_identity",
+    "incidental_people",
+    "named_style"
+  ],
+  "target_application": {
+    "owner_skill": "",
+    "target_artifact": ""
+  },
+  "failure_risks": [],
+  "generation_contract": {
+    "frozen_anchors": [],
+    "editable_dimensions": [],
+    "high_risk_exclusions": [],
+    "acceptance_criteria": []
+  },
+  "iteration_state": {
+    "round": 0,
+    "max_rounds": 5,
+    "verdict": "",
+    "changed_variables": [],
+    "frozen_passes": []
+  },
+  "approval": {
+    "ai_review": "pending",
+    "human_review": "pending"
+  }
+}

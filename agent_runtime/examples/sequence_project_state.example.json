@@ -1,0 +1,160 @@
+{
+  "schema_version": "0.1",
+  "state_revision": 1,
+  "project_id": "proj_demo_seq",
+  "project_mode": "sequence_project",
+  "surface": {
+    "platform": "seedance_2_0",
+    "mode": "manual_render"
+  },
+  "clip_budget_sec": 12,
+  "prompt_budget": 900,
+  "story": {
+    "logline": "一个人物在走廊里停下，听见门后异响。",
+    "story_promise": "悬疑与承接感。",
+    "objective": "把单段剧情拆成可连续生成的多条 clip。",
+    "initial_condition": "人物在走廊里前进。",
+    "final_outcome": "人物停在门前并做出决定。",
+    "target_duration_sec": 24,
+    "tone": "悬疑克制",
+    "medium": "短剧情 Seedance 分段"
+  },
+  "reference_registry": [
+    {
+      "tag": "@char-001",
+      "role": "identity",
+      "preserve_exact_tag": true
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_hall_01",
+      "scene_index": 1,
+      "narrative_function": "发现异常",
+      "arc_position": "rising",
+      "location": "长走廊",
+      "time_of_day": "夜",
+      "anchor_source": ["@scene-001"],
+      "max_chain_depth": 2,
+      "audio_plan": "走廊环境声 + 门后异响",
+      "assigned_clip_ids": ["clip_001", "clip_002"],
+      "transition_out": "停在门前",
+      "status": "current"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "beat_001",
+      "description": "人物走到走廊中段",
+      "narrative_function": "铺垫",
+      "status": "completed",
+      "assigned_clip_id": "clip_001",
+      "dependencies": []
+    },
+    {
+      "beat_id": "beat_002",
+      "description": "听见门后异响后停住",
+      "narrative_function": "转折",
+      "status": "current",
+      "assigned_clip_id": "clip_002",
+      "dependencies": ["beat_001"]
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "clip_001",
+      "parent_clip_id": null,
+      "scene_id": "scene_hall_01",
+      "sequence_index": 1,
+      "prompt_version": "v1",
+      "generation_mode": "i2v",
+      "status": "accepted",
+      "narrative_job": "人物进入空间并前进",
+      "felt_intent": "让观众先进入这条走廊",
+      "already_happened": [],
+      "this_clip_only": ["beat_001"],
+      "reserved_for_later": ["beat_002"],
+      "planned_start_state": {},
+      "planned_end_state": {},
+      "state_variant_dependencies": {
+        "character_state_variants": [],
+        "location_state_variants": [],
+        "prop_state_variants": []
+      },
+      "composition_keyframe_dependencies": [],
+      "first_frame_goal": "把人物带进这条走廊",
+      "last_frame_goal": "留在继续前进的前倾走姿",
+      "continuity_handoff_note": "下一条继续前进直到异响出现",
+      "observed_start_state": {},
+      "observed_end_state": {
+        "canonical_identity_id": "@char-001",
+        "location": "长走廊",
+        "pose": "停步前的前倾走姿",
+        "position_in_frame": "画面中右",
+        "travel_direction": "向画左前方",
+        "motion_vector": "前进中",
+        "camera_phase": "跟随中",
+        "lighting_phase": "冷白顶光稳定",
+        "audio_phase": "脚步声未停"
+      },
+      "continuity_locks": [],
+      "allowed_changes": [],
+      "continuity_breaks": [],
+      "accepted_deviations": [],
+      "transition_in": "首条",
+      "transition_out": "继续前进",
+      "open_motion_vectors": [],
+      "handoff_requirements": [],
+      "extension_depth": 0
+    },
+    {
+      "clip_id": "clip_002",
+      "parent_clip_id": "clip_001",
+      "scene_id": "scene_hall_01",
+      "sequence_index": 2,
+      "prompt_version": "v1",
+      "generation_mode": "continuation",
+      "status": "planned",
+      "narrative_job": "异响出现，人物停住",
+      "felt_intent": "让观众和人物一起意识到不对劲",
+      "already_happened": ["beat_001"],
+      "this_clip_only": ["beat_002"],
+      "reserved_for_later": [],
+      "planned_start_state": {
+        "canonical_identity_id": "@char-001",
+        "location": "长走廊",
+        "pose": "停步前的前倾走姿",
+        "position_in_frame": "画面中右"
+      },
+      "planned_end_state": {
+        "pose": "停住并看向门口",
+        "audio_phase": "门后异响悬住"
+      },
+      "state_variant_dependencies": {
+        "character_state_variants": ["char-001_state-breathless.md"],
+        "location_state_variants": ["scene-001_state-door-ajar.md"],
+        "prop_state_variants": []
+      },
+      "composition_keyframe_dependencies": ["comp-001_hall-stop.md"],
+      "first_frame_goal": "接住上一条的前倾走姿和走廊方向",
+      "last_frame_goal": "收在停住并看向门口",
+      "continuity_handoff_note": "下一条继续压住门后的异响",
+      "observed_start_state": null,
+      "observed_end_state": null,
+      "continuity_locks": ["角色状态变体：char-001_state-breathless.md", "场景状态变体：scene-001_state-door-ajar.md", "组合关键帧：comp-001_hall-stop.md"],
+      "allowed_changes": [],
+      "continuity_breaks": [],
+      "accepted_deviations": [],
+      "transition_in": "承接 accepted clip_001",
+      "transition_out": "停在门前",
+      "open_motion_vectors": [],
+      "handoff_requirements": [],
+      "extension_depth": 1
+    }
+  ],
+  "take_history": [],
+  "generation_runs": [],
+  "current_clip_id": "clip_002",
+  "canon_revision": 1,
+  "updated_at": "2026-07-08T00:00:00Z"
+}

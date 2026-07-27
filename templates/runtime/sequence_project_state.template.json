@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "state_revision": 1,
+  "project_id": "",
+  "project_mode": "sequence_project",
+  "surface": {},
+  "clip_budget_sec": null,
+  "prompt_budget": null,
+  "story": {
+    "logline": "",
+    "story_promise": "",
+    "objective": "",
+    "initial_condition": "",
+    "final_outcome": "",
+    "target_duration_sec": null,
+    "tone": "",
+    "medium": ""
+  },
+  "reference_registry": [],
+  "scenes": [],
+  "beats": [],
+  "clips": [],
+  "take_history": [],
+  "generation_runs": [],
+  "current_clip_id": "",
+  "canon_revision": 1,
+  "updated_at": ""
+}

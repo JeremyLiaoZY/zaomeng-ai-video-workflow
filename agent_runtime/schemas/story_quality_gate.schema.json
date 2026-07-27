@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Story Quality Gate",
+  "type": "object",
+  "required": [
+    "project_name",
+    "format",
+    "dramatic_premise",
+    "protagonist_want",
+    "main_obstacle",
+    "irreversible_change",
+    "character_action_system",
+    "scene_checks",
+    "ad_checks",
+    "ready_for_assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "project_name": {"type": "string"},
+    "format": {
+      "type": "string",
+      "enum": ["short_drama", "brand_story", "ad", "voiceover", "other"]
+    },
+    "dramatic_premise": {"type": "string"},
+    "protagonist_want": {"type": "string"},
+    "main_obstacle": {"type": "string"},
+    "key_choice": {"type": "string"},
+    "cost": {"type": "string"},
+    "irreversible_change": {"type": "string"},
+    "ending_echo": {"type": "string"},
+    "character_action_system": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "display_name", "daily_action", "pressure_action", "relationship_action", "change_action"],
+        "additionalProperties": false,
+        "properties": {
+          "character_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "daily_action": {"type": "string"},
+          "pressure_action": {"type": "string"},
+          "relationship_action": {"type": "string"},
+          "change_action": {"type": "string"},
+          "do_not_break": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "scene_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "want", "obstacle", "new_information", "emotional_shift", "irreversible_change", "next_hook"],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {"type": "string"},
+          "want": {"type": "string"},
+          "obstacle": {"type": "string"},
+          "new_information": {"type": "string"},
+          "emotional_shift": {"type": "string"},
+          "irreversible_change": {"type": "string"},
+          "next_hook": {"type": "string"}
+        }
+      }
+    },
+    "ad_checks": {
+      "type": "object",
+      "required": ["target_audience", "single_promise", "proof", "objection", "memory_image", "call_to_action"],
+      "additionalProperties": false,
+      "properties": {
+        "target_audience": {"type": "string"},
+        "single_promise": {"type": "string"},
+        "proof": {"type": "string"},
+        "objection": {"type": "string"},
+        "memory_image": {"type": "string"},
+        "call_to_action": {"type": "string"},
+        "compliance_notes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "ready_for_assets": {"type": "boolean"}
+  }
+}

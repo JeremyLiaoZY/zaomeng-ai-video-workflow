@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "project_name": "",
+  "reference_index_path": "01_assets/reference-index.md",
+  "status": "dry_run",
+  "waves": [
+    {
+      "wave_id": "wave_00",
+      "description": "无依赖基础资产",
+      "items": [
+        {
+          "asset_id": "char-001",
+          "asset_type": "character",
+          "prompt_source": "01_assets/characters/char-001.md",
+          "references": [],
+          "output_path": "01_assets/characters/char-001.png",
+          "status": "planned",
+          "generation_run_id": null,
+          "reviewed_by": "",
+          "reason_if_blocked": ""
+        }
+      ]
+    }
+  ]
+}

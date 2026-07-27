@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "shot_id": "shot_001",
+  "status": "draft",
+  "source_of_truth": "storyboard + camera + performance + sound-design",
+  "director": {
+    "narrative_job": "",
+    "felt_intent": "",
+    "suggested_duration": "",
+    "shot_skeleton_source": "EXISTING_STORYBOARD",
+    "information_order": [],
+    "editing_strategy": "",
+    "generation_risks": []
+  },
+  "emotion": {
+    "emotion_curve_id": "",
+    "emotion_curve_revision": null,
+    "emotion_curve_approval": "pending",
+    "active_beat_ids": [],
+    "audience_state_change": ""
+  },
+  "performance": {
+    "output_mode": "AUTO",
+    "objective": "",
+    "trigger": "",
+    "first_reaction": "",
+    "masking_or_tactic": "",
+    "body_leak": "",
+    "decision": "",
+    "dialogue_plan": []
+  },
+  "blocking": {
+    "blocking_map_id": "",
+    "blocking_map_revision": null,
+    "blocking_map_approval": "pending",
+    "visible_opening_state": "",
+    "screen_relationship": "",
+    "depth_relationship": "",
+    "eyeline": "",
+    "path": "",
+    "no_cross_zones": [],
+    "contact_geometry": "",
+    "end_state": ""
+  },
+  "camera": {
+    "reference_analysis_ids": [],
+    "camera_decision": "SIMPLE",
+    "camera_reason": "",
+    "camera_role": "",
+    "physical_rig": "",
+    "camera_start": "",
+    "path_beats": [],
+    "primary_move": "",
+    "auxiliary_moves": [],
+    "speed_curve": "",
+    "focus_plan": "",
+    "occlusion_plan": "",
+    "foreground_layers": "",
+    "parallax_source": "",
+    "reveal_nodes": "",
+    "camera_end": "",
+    "end_composition": "",
+    "complexity_budget": ""
+  },
+  "sound": {
+    "summary": "",
+    "layers": {"dialogue": [], "voiceover": [], "foley": [], "atmos": [], "music": [], "vfx": [], "subtitles": []},
+    "voice_bindings": [],
+    "audio_tail": ""
+  },
+  "action_and_vfx": {
+    "episode_id": "",
+    "scene_id": "",
+    "action_board_id": "",
+    "action_board_revision": null,
+    "action_board_approval": "pending",
+    "action_camera_mode": "",
+    "action_stages": [],
+    "physics_chain": "",
+    "ability_loadout": [],
+    "combat_state": {},
+    "vfx_source_path_contact_end_state": ""
+  },
+  "art_direction": {
+    "lighting_state": "",
+    "material_response": "",
+    "costume_or_prop_state": "",
+    "frame_format_adaptation": ""
+  },
+  "constraints": {
+    "compliance": [],
+    "forbidden_drift": [],
+    "generation_constraints": []
+  },
+  "dependencies": {
+    "character_state_variants": [],
+    "location_state_variants": [],
+    "prop_state_variants": [],
+    "composition_keyframes": [],
+    "scene_blocking_maps": [],
+    "required_assets": []
+  }
+}

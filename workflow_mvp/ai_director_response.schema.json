@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["diagnosis", "suggestions", "revised_text", "change_summary"],
+  "properties": {
+    "diagnosis": {"type": "string"},
+    "suggestions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 5
+    },
+    "revised_text": {"type": "string"},
+    "change_summary": {"type": "string"}
+  }
+}

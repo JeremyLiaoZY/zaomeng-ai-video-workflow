@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider Cost Authorization",
+  "type": "object",
+  "required": ["version", "authorization_id", "status", "approved_by", "approved_at", "valid_until", "grants"],
+  "properties": {
+    "version": { "const": "zaomeng.provider_cost_authorization.v1" },
+    "authorization_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "status": { "enum": ["draft", "approved", "revoked", "expired"] },
+    "approved_by": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "approved_at": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "grants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["operation", "provider_id", "max_jobs", "max_attempts"],
+        "properties": {
+          "operation": {
+            "enum": ["image_generation", "video_generation", "audio_generation", "llm_generation"]
+          },
+          "provider_id": { "type": "string", "minLength": 1 },
+          "model": { "type": "string" },
+          "max_jobs": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "max_attempts": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "budget_note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Video Agent Task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "task_type",
+    "status",
+    "project_name",
+    "workflow_mode",
+    "entry_stage",
+    "source_script_path",
+    "target_project_dir",
+    "target_models"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "story_bible",
+        "auto",
+        "scriptwriting",
+        "script_breakdown",
+        "script_revision",
+        "marketing_context",
+        "ad_creative",
+        "script_to_shot_package",
+        "asset_library",
+        "asset_prompts",
+        "shot_package",
+        "voice_pack",
+        "export_prompt_pack"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "ready", "running", "blocked", "done"]
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "workflow_mode": {
+      "type": "string",
+      "enum": ["manual_render", "full_auto_render"]
+    },
+    "sequence_state_mode": {
+      "type": "string",
+      "enum": ["auto", "off", "required"]
+    },
+    "entry_stage": {
+      "type": "string",
+      "enum": ["auto", "universal_intake", "scriptwriting", "script_breakdown"]
+    },
+    "source_script_path": {
+      "type": "string"
+    },
+    "target_project_dir": {
+      "type": "string"
+    },
+    "target_models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "shot_count_hint": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "generation_unit_count_hint": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "internal_shot_count_hint": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "render_strategy": {
+      "type": "string",
+      "enum": ["auto", "one_prompt_multishot", "shot_per_clip"]
+    },
+    "needs_assets": {
+      "type": "boolean"
+    },
+    "needs_voice": {
+      "type": "boolean"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user_brief": {
+          "type": "string"
+        },
+        "source_material_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "reference_video_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "source_outline_path": {
+          "type": "string"
+        },
+        "product_context_path": {
+          "type": "string"
+        },
+        "brand_asset_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "character_asset_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "location_asset_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "prop_asset_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "asset_library_manifest_path": {
+          "type": "string"
+        },
+        "style_reference_paths": {
+          "$ref": "#/$defs/pathList"
+        },
+        "prior_continuity_state_paths": {
+          "$ref": "#/$defs/pathList"
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "story_bible_path": {
+          "type": "string"
+        },
+        "beat_outline_path": {
+          "type": "string"
+        },
+        "scene_cards_path": {
+          "type": "string"
+        },
+        "script_path": {
+          "type": "string"
+        },
+        "revised_script_path": {
+          "type": "string"
+        },
+        "marketing_context_path": {
+          "type": "string"
+        },
+        "ad_brief_path": {
+          "type": "string"
+        },
+        "ad_angle_matrix_path": {
+          "type": "string"
+        },
+        "asset_manifest_path": {
+          "type": "string"
+        },
+        "sequence_project_state_path": {
+          "type": "string"
+        },
+        "current_clip_contract_path": {
+          "type": "string"
+        },
+        "current_prompt_spec_path": {
+          "type": "string"
+        },
+        "current_take_review_path": {
+          "type": "string"
+        },
+        "generation_runs_path": {
+          "type": "string"
+        },
+        "project_manifest_path": {
+          "type": "string"
+        },
+        "shot_list_path": {
+          "type": "string"
+        },
+        "full_prompt_pack_path": {
+          "type": "string"
+        },
+        "voice_pack_path": {
+          "type": "string"
+        },
+        "review_report_path": {
+          "type": "string"
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1", "4:3", "auto"]
+        },
+        "language": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "prompt_output_mode": {
+          "type": "string",
+          "enum": ["AUTO", "GENERAL", "HUMAN_FINE"]
+        },
+        "duration_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "duration_source": {
+          "type": "string",
+          "enum": ["user_specified", "ai_director", "existing_project", "platform_minimum"]
+        },
+        "max_shots": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "avoid_analysis_columns_unless_requested": {
+          "type": "boolean"
+        },
+        "preserve_continuity_between_shots": {
+          "type": "boolean"
+        },
+        "require_story_quality_gate": {
+          "type": "boolean"
+        },
+        "require_evaluator_pass": {
+          "type": "boolean"
+        },
+        "safety_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "creative_context": {
+      "type": "object",
+      "properties": {
+        "genre": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "primary_goal": {
+          "type": "string"
+        },
+        "story_quality_goal": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "pathList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

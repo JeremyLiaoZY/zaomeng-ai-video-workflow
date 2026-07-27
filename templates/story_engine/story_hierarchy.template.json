@@ -1,0 +1,65 @@
+{
+  "version": "zaomeng.story_hierarchy.v1",
+  "mode": "series",
+  "series": {
+    "series_id": "series_001",
+    "series_name": "",
+    "format": "short_drama",
+    "series_bible_path": "00_script/series_bible.md",
+    "master_outline_path": "00_script/master_series_outline.md",
+    "episode_map_path": "00_script/episode_map.md",
+    "master_outline_revision": "r1",
+    "status": "draft",
+    "review": {
+      "ai_review": "pending",
+      "human_review": "pending",
+      "review_note": ""
+    }
+  },
+  "current_episode_id": "EP01",
+  "episodes": [
+    {
+      "episode_id": "EP01",
+      "episode_number": 1,
+      "episode_name": "第1集",
+      "previous_episode_id": "",
+      "outline_path": "00_script/episode_outline.md",
+      "literary_script_path": "00_script/script.md",
+      "source_master_outline_revision": "r1",
+      "inheritance_status": "current",
+      "inheritance": {
+        "world_rules": [],
+        "character_state_in": [],
+        "planted_clues_in": [],
+        "required_main_arc_advance": "",
+        "forbidden_changes": []
+      },
+      "dramatic_contract": {
+        "episode_goal": "",
+        "conflict": "",
+        "irreversible_turn": "",
+        "reveal": "",
+        "ending_hook": ""
+      },
+      "continuity_out": {
+        "character_state_out": [],
+        "planted_clues_out": [],
+        "resolved_clues": [],
+        "visual_motifs_out": [],
+        "sound_motifs_out": []
+      },
+      "outline_status": "draft",
+      "literary_script_status": "missing",
+      "outline_review": {
+        "ai_review": "pending",
+        "human_review": "pending",
+        "review_note": ""
+      },
+      "literary_script_review": {
+        "ai_review": "pending",
+        "human_review": "pending",
+        "review_note": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomengcang.local/schemas/workbench_canvas_layout.schema.json",
+  "title": "Zaomengcang Workbench Canvas Layout",
+  "type": "object",
+  "required": ["version", "project_id", "revision", "updated_at", "modes"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "revision": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string" },
+    "modes": {
+      "type": "object",
+      "required": ["assets", "shots", "workflow"],
+      "properties": {
+        "assets": { "$ref": "#/$defs/mode" },
+        "shots": { "$ref": "#/$defs/mode" },
+        "workflow": { "$ref": "#/$defs/mode" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "viewport": {
+      "type": "object",
+      "required": ["x", "y", "zoom"],
+      "properties": {
+        "x": { "type": "number", "minimum": -100000, "maximum": 100000 },
+        "y": { "type": "number", "minimum": -100000, "maximum": 100000 },
+        "zoom": { "type": "number", "minimum": 0.2, "maximum": 2.5 }
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": -100000, "maximum": 100000 },
+        "y": { "type": "number", "minimum": -100000, "maximum": 100000 }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "kind": { "const": "manual" }
+      },
+      "additionalProperties": false
+    },
+    "mode": {
+      "type": "object",
+      "required": ["viewport", "nodes", "manual_edges"],
+      "properties": {
+        "viewport": { "$ref": "#/$defs/viewport" },
+        "nodes": {
+          "type": "object",
+          "maxProperties": 600,
+          "additionalProperties": { "$ref": "#/$defs/position" }
+        },
+        "manual_edges": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": { "$ref": "#/$defs/edge" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

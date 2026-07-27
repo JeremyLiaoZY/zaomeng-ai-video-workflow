@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Typed Audio Manifest",
+  "type": "object",
+  "required": ["version", "project_name", "reference_index_path", "items"],
+  "properties": {
+    "version": { "const": "2.0" },
+    "project_name": { "type": "string" },
+    "reference_index_path": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["audio_id", "layer", "content", "used_in", "status"],
+        "properties": {
+          "audio_id": { "type": "string", "pattern": "^audio-[0-9]+$" },
+          "layer": { "enum": ["dialogue", "voiceover", "foley", "atmos", "music", "vfx", "subtitles"] },
+          "content": { "type": "string" },
+          "speaker": { "type": "string" },
+          "delivery": { "type": "string" },
+          "voice_id": { "type": "string" },
+          "mouth_visibility": { "enum": ["visible", "offscreen", "hidden", "back_facing", "masked", "far"] },
+          "voice_lock": { "type": "string" },
+          "reference_dimensions": {
+            "type": "array",
+            "items": { "enum": ["voice_timbre", "dialogue_rhythm", "music_beat", "foley", "ambience"] }
+          },
+          "cue_id": { "type": "string" },
+          "track_id": { "type": "string" },
+          "source_in_ms": { "type": "integer", "minimum": 0 },
+          "source_out_ms": { "type": "integer", "minimum": 0 },
+          "timeline_in_ms": { "type": "integer", "minimum": 0 },
+          "timeline_out_ms": { "type": "integer", "minimum": 0 },
+          "gain_db": { "type": "number", "minimum": -96, "maximum": 12 },
+          "fade_in_ms": { "type": "integer", "minimum": 0 },
+          "fade_out_ms": { "type": "integer", "minimum": 0 },
+          "duck_under_dialogue": { "type": "boolean" },
+          "rights_status": { "enum": ["pending", "cleared", "restricted", "simulation_only"] },
+          "license_notes": { "type": "string" },
+          "upload_ref": { "type": "string", "pattern": "^$|^@音频[1-9][0-9]*$" },
+          "prompt_source": { "type": "string" },
+          "generator": { "type": "string" },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "used_in": { "type": "array", "items": { "type": "string" } },
+          "output_path": { "type": "string" },
+          "status": { "enum": ["pending", "planned", "generated", "accepted", "blocked"] },
+          "reason_if_blocked": { "type": "string" },
+          "review_notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "action_board_id": "ACT_EP01_SC03_R1",
+  "scene_id": "SC03",
+  "shot_ids": ["shot_007", "shot_008", "shot_009"],
+  "blocking_map_id": "BLK_SC03",
+  "blocking_map_revision": 1,
+  "revision": 1,
+  "status": "draft",
+  "action_camera_mode": "CHOREOGRAPHY_FIRST",
+  "participants": [
+    {
+      "id": "CHAR_A",
+      "role": "试图穿过走廊的主动方",
+      "opening_state": "画面左后方，右脚在前，右手护住证据袋",
+      "ability_or_prop_refs": ["PROP_EVIDENCE_BAG"]
+    },
+    {
+      "id": "CHAR_B",
+      "role": "封锁出口的阻挡方",
+      "opening_state": "出口前两步，身体侧向，双手保持可见",
+      "ability_or_prop_refs": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage_01",
+      "order": 0,
+      "actor_id": "CHAR_A",
+      "target_id": "CHAR_B",
+      "intent": "用假动作迫使对方让出右侧空隙",
+      "action": "角色A先向左压肩，再突然改变重心切向右侧",
+      "path_or_contact": "沿中央通道右缘前进，不穿过角色B身体",
+      "reaction_or_counter": "角色B跟随压肩转髋，用前臂封住通道而不瞬移",
+      "physics_and_result": "两人前臂短暂接触，角色A速度被削掉并退回半步",
+      "camera_observation": "中全景固定轴线，完整看清假动作、封挡与退回结果",
+      "sound_sync": "鞋底摩擦先于前臂接触声，接触后保留一次短促呼吸",
+      "end_state": "角色A仍在通道右侧，证据袋未脱手，角色B守住出口"
+    },
+    {
+      "id": "stage_02",
+      "order": 1,
+      "actor_id": "CHAR_B",
+      "target_id": "CHAR_A",
+      "intent": "趁对方失去速度把其压离出口轴线",
+      "action": "角色B顺着接触点向外推肩，脚步只前进半步",
+      "path_or_contact": "力量从前臂传到角色A右肩，方向朝世界左侧",
+      "reaction_or_counter": "角色A转肩卸力，左脚跨出稳住重心，不做空中翻滚",
+      "physics_and_result": "角色A被迫偏离出口但保持站立，证据袋撞到胸口",
+      "camera_observation": "切到关系侧面，保留双脚、接触点和出口位置",
+      "sound_sync": "衣料摩擦、鞋底落地和证据袋撞胸依次发生",
+      "end_state": "两人分开一臂距离，出口仍被角色B控制，动作可安全剪断"
+    }
+  ],
+  "continuity": {
+    "axis_rule": "保持走廊出口—入口关系轴，不跨轴混淆左右",
+    "contact_geometry": "只允许前臂与肩部接触，不允许手臂穿体或无因位移",
+    "prop_and_damage_state": "证据袋始终在角色A右手，无破损",
+    "readable_final_state": "观众能看清角色A被迫偏离出口、双方重新拉开距离"
+  },
+  "safety_boundary": "这是生成式影视动作设计与镜头合同，不是现实格斗、武器或特技执行指导；真人拍摄必须另行由合格动作与安全人员设计。",
+  "approval": {
+    "state": "pending",
+    "revision": null,
+    "approved_by": "",
+    "approved_at": ""
+  }
+}

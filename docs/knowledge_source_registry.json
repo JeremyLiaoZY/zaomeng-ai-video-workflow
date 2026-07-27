@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "last_verified": "2026-07-27",
+  "policy": {
+    "official_first": true,
+    "volatile_requires_recheck_before_real_use": true,
+    "field_observation_is_not_platform_fact": true,
+    "expired_source_action": "defer_and_reverify",
+    "publication_allowed": false
+  },
+  "sources": [
+    {
+      "source_id": "SRC-DOUYIN-CONTENT-PUBLISH",
+      "domain": "douyin_content",
+      "title": "抖音内容发布接入方案",
+      "url": "https://open.douyin.com/platform/resource/docs/ability/content-management/douyin-publish-solution/",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-25",
+      "recheck_after_days": 30,
+      "supports": [
+        "第三方发布依赖开放平台接入与权限",
+        "发布内容仍受平台审核",
+        "可查看授权账号的播放与互动数据"
+      ],
+      "does_not_support": [
+        "自动获得发布权限",
+        "自动发布授权",
+        "流量或转化保证"
+      ]
+    },
+    {
+      "source_id": "SRC-DOUYIN-PERMISSIONS",
+      "domain": "douyin_platform",
+      "title": "抖音开放平台用户类型及权限说明",
+      "url": "https://open.douyin.com/platform/resource/docs/accession-guide/type-and-permission",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-25",
+      "recheck_after_days": 30,
+      "supports": [
+        "不同开发者类型拥有差异化权限",
+        "视频发布及管理等权限需要按平台要求申请"
+      ],
+      "does_not_support": [
+        "凭本地 API Key 自动访问账号或电商数据"
+      ]
+    },
+    {
+      "source_id": "SRC-DOUYIN-OPERATION-STANDARD",
+      "domain": "douyin_compliance",
+      "title": "抖音开放平台运营规范",
+      "url": "https://open.douyin.com/platform/resource/docs/operation-standard/operation-standard/",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-25",
+      "recheck_after_days": 30,
+      "supports": [
+        "开发者需遵守平台协议、隐私和运营规范",
+        "平台规则可更新并通过官方渠道公布"
+      ],
+      "does_not_support": [
+        "用旧经验代替当前规则复核"
+      ]
+    },
+    {
+      "source_id": "SRC-DOUYIN-ECOM-LEARNING-CENTER",
+      "domain": "douyin_ecommerce",
+      "title": "抖音电商官方学习中心",
+      "url": "https://school.jinritemai.com/doudian/web/home",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-26",
+      "recheck_after_days": 14,
+      "supports": [
+        "官方持续发布商品、短视频、数据运营、创作者规则与新规速递",
+        "真实业务前应按当前业务角色、类目和日期重新定位具体规则"
+      ],
+      "does_not_support": [
+        "把课程案例当成全品类增长保证",
+        "离线固化平台当前规则",
+        "未经授权访问店铺、创作者或投放数据"
+      ]
+    },
+    {
+      "source_id": "SRC-DOUYIN-CREATOR-PRICE-COMMS",
+      "domain": "douyin_ecommerce_compliance",
+      "title": "抖音电商创作者价格宣传行为规范",
+      "url": "https://school.jinritemai.com/doudian/web/articlev0/aHh5x1XrA2ni",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-26",
+      "recheck_after_days": 14,
+      "supports": [
+        "推广前核实售卖价、优惠价、被比较价格、价保、邮费等价格信息",
+        "多 SKU、限时限量、特定人群、领取路径和使用条件需要清晰说明",
+        "被比较价格、价保和优惠宣传需要匹配当前凭证、商品展示及实际购买条件"
+      ],
+      "does_not_support": [
+        "脱离当前商品页面和活动条件自动生成价格承诺",
+        "用模糊低价、虚构比较价或营销演绎代替真实凭证",
+        "把 2024 年修订内容视为永久不变"
+      ]
+    },
+    {
+      "source_id": "SRC-SEEDANCE-2-OFFICIAL",
+      "domain": "seedance",
+      "title": "Seedance 2.0 官方产品页",
+      "url": "https://seed.bytedance.com/en/seedance2_0",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-19",
+      "recheck_after_days": 30,
+      "supports": [
+        "Seedance 2.0 总体多模态能力方向"
+      ],
+      "does_not_support": [
+        "推断具体账号、地区、额度或未公开接口字段"
+      ]
+    }
+  ]
+}

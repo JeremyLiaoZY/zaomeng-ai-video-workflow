@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "ZAOMENG-EXTERNAL-CAPABILITY-SOURCES-2026-07-28",
+  "checked_at": "2026-07-28",
+  "policy": {
+    "copy_external_skill_text": false,
+    "copy_external_branding_or_persona": false,
+    "architecture_concepts_require_original_implementation": true,
+    "volatile_provider_claims_require_recheck_before_execution": true,
+    "license_compatibility_required_before_code_import": true
+  },
+  "sources": [
+    {
+      "source_id": "SRC-USER-SCREENSHOT-CAPABILITY-LIST",
+      "title": "用户提供的 AI 视频 Markdown 能力目录截图",
+      "url": "",
+      "license": "unknown",
+      "source_type": "user_supplied_screenshot",
+      "decision": "requirements_signal_only",
+      "usable_for": [
+        "能力名称盘点",
+        "缺口发现",
+        "路由设计"
+      ],
+      "not_usable_for": [
+        "复制文件正文",
+        "声称已获得原资料包",
+        "声称其规则经过验证",
+        "以截图中的品牌、人设或项目名作为本项目身份"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-VIMAX",
+      "title": "HKUDS/ViMax",
+      "url": "https://github.com/HKUDS/ViMax",
+      "license": "MIT",
+      "source_type": "open_source_repository",
+      "decision": "architecture_reference",
+      "usable_for": [
+        "项目化脚本到分镜到生成链路对照",
+        "参考管理和一致性验证概念",
+        "可恢复的 Agent Loop 与检查点思路"
+      ],
+      "not_usable_for": [
+        "复制品牌与界面",
+        "把端到端宣传语当作本项目已验证能力",
+        "绕过本项目五阶段审核与费用门禁"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-OPENMONTAGE",
+      "title": "calesthio/OpenMontage",
+      "url": "https://github.com/calesthio/OpenMontage",
+      "license": "AGPL-3.0",
+      "source_type": "open_source_repository",
+      "decision": "concept_only_no_code_import",
+      "usable_for": [
+        "能力注册表和支持范围快照",
+        "管线定义与工具发现分层",
+        "供应商选择证据、成本记录和交付检查思路"
+      ],
+      "not_usable_for": [
+        "向 Apache-2.0 公共包复制代码或 Skill 正文",
+        "复制吉祥物、品牌、宣传文案或示例项目",
+        "把其供应商和成本结果当作本项目证据"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-COMFYUI",
+      "title": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "license": "GPL-3.0",
+      "source_type": "open_source_repository",
+      "decision": "optional_external_adapter_contract",
+      "usable_for": [
+        "工作流 JSON 与 API 提交边界",
+        "本地服务、队列、查询和结果登记概念",
+        "节点工作流作为外部依赖的能力快照"
+      ],
+      "not_usable_for": [
+        "默认安装或捆绑 ComfyUI",
+        "把检测到 URL 当作生成授权",
+        "未经模型和节点许可证检查就分发工作流",
+        "把 GPL 代码复制进 Apache-2.0 公共包"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-OTIO",
+      "title": "AcademySoftwareFoundation/OpenTimelineIO",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "license": "Apache-2.0",
+      "source_type": "open_source_repository",
+      "decision": "shadow_adapter_candidate",
+      "usable_for": [
+        "剪辑时间线、轨道、片段、转场和外部媒体引用的交换边界",
+        "适配器有损转换记录",
+        "未来 NLE 交接的可选中间格式"
+      ],
+      "not_usable_for": [
+        "把 OTIO 当成媒体容器",
+        "在没有真实往返测试时承诺剪映、Premiere 或 Resolve 完整兼容",
+        "替代 Take、审核、版权和交付证据"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-LLM-WIKI",
+      "title": "nashsu/llm_wiki",
+      "url": "https://github.com/nashsu/llm_wiki",
+      "license": "GPL-3.0",
+      "source_type": "open_source_repository",
+      "decision": "concept_only_no_code_import",
+      "usable_for": [
+        "purpose、schema、index、log 与不可变原始来源分层",
+        "来源可追溯和增量索引概念",
+        "知识空白与人工审核分离思路"
+      ],
+      "not_usable_for": [
+        "复制应用代码、界面或 Skill 正文",
+        "默认引入向量数据库或后台服务",
+        "让 Wiki 覆盖项目正式 manifest 和审批真值"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-EXCALIDRAW",
+      "title": "excalidraw/excalidraw",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "license": "MIT",
+      "source_type": "open_source_repository",
+      "decision": "future_optional_ui_dependency",
+      "usable_for": [
+        "开放 JSON 图形格式",
+        "箭头、标签、撤销和导出交互参考",
+        "未来可编辑站位图或动作板画布"
+      ],
+      "not_usable_for": [
+        "当前版本默认增加前端依赖",
+        "让漂亮画布代替结构校验和批准证据"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-CORE-STORIES",
+      "title": "andyreagan/core-stories",
+      "url": "https://github.com/andyreagan/core-stories",
+      "license": "not_verified",
+      "source_type": "research_artifact_repository",
+      "decision": "research_context_only",
+      "usable_for": [
+        "情绪轨迹可以被记录和比较的研究背景",
+        "提醒情绪曲线模型存在数据、语料和复现边界"
+      ],
+      "not_usable_for": [
+        "把六类曲线变成强制编剧模板",
+        "把文本情感分数当作导演审美或用户批准",
+        "复制未核验许可证的代码或数据"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-ACRUNU-FAST-AICUT",
+      "title": "ksamwang/acrunu-fast-aicut",
+      "url": "https://github.com/ksamwang/acrunu-fast-aicut",
+      "license": "GPL-3.0",
+      "source_type": "open_source_repository",
+      "decision": "optional_external_downstream_no_code_import",
+      "usable_for": [
+        "作为审核后 auto_edit_job 和 edit_plan 的可选下游执行项目",
+        "闭集素材编排、旁白时间线、FFmpeg 渲染与 ffprobe 验收的接口对照",
+        "在 README 中作为独立维护的相关开源项目链接"
+      ],
+      "not_usable_for": [
+        "向 Apache-2.0 造梦舱公开包复制或捆绑 GPL-3.0 代码",
+        "在没有真实 API 往返测试时声称已经无缝集成",
+        "让下游剪辑器覆盖造梦舱的 Take 审核、创意审核或人工批准",
+        "把友情链接解释为双方互相担保、联合维护或默认安装"
+      ]
+    }
+  ]
+}

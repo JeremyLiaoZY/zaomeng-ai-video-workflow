@@ -1,0 +1,35 @@
+{
+  "packet_type": "",
+  "packet_path": "",
+  "target_type": "packet",
+  "target_path": "",
+  "verdict": {
+    "stage_1": {
+      "status": "pending",
+      "summary": ""
+    },
+    "stage_2": {
+      "status": "pending",
+      "summary": ""
+    },
+    "compliance": {
+      "status": "pending",
+      "summary": ""
+    },
+    "overall": "pending"
+  },
+  "pass_to": {
+    "next_skill": "",
+    "next_packet": ""
+  },
+  "route_back": {
+    "skill": "",
+    "target_path": "",
+    "reason": ""
+  },
+  "blocking": [],
+  "issues": [],
+  "strengths": [],
+  "recheck_required": true,
+  "notes": ""
+}

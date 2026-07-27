@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "knowledge_version": "v18.13",
+  "status": "current",
+  "generated_on": "2026-07-14",
+  "purpose": "Register the production owner, trigger, artifact, consumer and verification path for each current knowledge module.",
+  "entries": [
+    {
+      "id": "K01",
+      "owner": "总控、IR、能力预算、预检与最小修补",
+      "trigger": ["project_configuration", "script_breakdown", "prompt_compile", "review"],
+      "producer_skills": ["script-breakdown", "motion-prompt", "review"],
+      "artifacts": ["PROJECT_IR", "SCENE_IR", "SHOT_IR", "AI_DIRECTOR_BRIEF", "repair_route"],
+      "consumers": ["storyboard", "camera", "motion-prompt", "review"],
+      "verification": ["prompt_compiler_contract", "review_verdict"],
+      "status": "ACTIVE",
+      "next_gap": "Keep PROJECT_IR / SCENE_IR as the next shared layer; SHOT_IR is now the executable per-shot handoff."
+    },
+    {
+      "id": "K02",
+      "owner": "PROJECT_BIBLE、状态依赖、实验日志",
+      "trigger": ["project_setup", "asset_approval", "shot_handoff", "revision"],
+      "producer_skills": ["script-breakdown", "character-design", "scene-design", "prop-design", "storyboard"],
+      "artifacts": ["PROJECT_BIBLE", "PROJECT_STATE_LEDGER", "DEPENDENCY_GRAPH", "REFERENCE_AUTHORITY_MAP", "PROJECT_WIKI_MANIFEST"],
+      "consumers": ["all_production_stages", "review", "render_manifests"],
+      "verification": ["manifest_validation", "continuity_review"],
+      "status": "ACTIVE",
+      "next_gap": "The optional project Wiki is now a pointer-only contract; add a configuration-stage writer and approval UI for the versioned STYLE_LOOK_SOUND_BIBLE rather than allowing Wiki summaries to become parallel truth."
+    },
+    {
+      "id": "K03",
+      "owner": "图片资产、编辑与节点帧",
+      "trigger": ["asset_missing", "state_variant_needed", "keyframe_needed", "image_repair"],
+      "producer_skills": ["character-design", "scene-design", "prop-design", "batch-render"],
+      "artifacts": ["FACE_REF", "FULL_BODY_REF", "SCENE_CLEAN", "ACTION_ANCHOR", "COMPOSITE_FRAME"],
+      "consumers": ["storyboard", "motion-prompt", "video-render"],
+      "verification": ["asset_review", "reference_authority_review"],
+      "status": "ACTIVE",
+      "next_gap": "Keep design boards separate from direct video references."
+    },
+    {
+      "id": "K04",
+      "owner": "视频模型编译与Seedance路由",
+      "trigger": ["video_prompt_request", "video_edit", "extend", "combine", "track_completion"],
+      "producer_skills": ["motion-prompt"],
+      "artifacts": ["seedance_prompt", "kling_prompt", "compile_metadata"],
+      "consumers": ["video-render", "review", "user_copy_output"],
+      "verification": ["tests/test_prompt_compiler_contract.py"],
+      "status": "ACTIVE",
+      "next_gap": "Approved STYLE_LOOK_SOUND_BIBLE and SHOT_IR now compile before autonomous fallback; add focused VIDEO_EDIT and EXTEND examples to regression coverage."
+    },
+    {
+      "id": "K05",
+      "owner": "真人表演、对白、Voice Bible与群像",
+      "trigger": ["live_action_performance", "dialogue", "voice_reference", "group_reaction"],
+      "producer_skills": ["performance", "sound-design", "motion-prompt"],
+      "artifacts": ["performance_beats", "voice_direction", "VOICE_BIBLE", "dialogue_plan"],
+      "consumers": ["storyboard", "motion-prompt", "audio-render", "review"],
+      "verification": ["performance_review", "audio_review"],
+      "status": "ACTIVE",
+      "next_gap": "Voice Bible → audio manifest → approved SHOT_IR is now validated; next only add a character-card-to-voice assignment UI, not a parallel voice registry."
+    },
+    {
+      "id": "K06",
+      "owner": "空间、摄影机、物理与连续性",
+      "trigger": ["complex_blocking", "camera_move", "contact_action", "cross_shot_handoff"],
+      "producer_skills": ["scene-design", "camera", "storyboard"],
+      "artifacts": ["SCENE_BLOCKING_MAP", "BLOCKING_BOARD", "camera_plan", "continuity_state", "physics_plan"],
+      "consumers": ["motion-prompt", "review", "video-render"],
+      "verification": ["continuity_review", "prompt_compiler_contract"],
+      "status": "ACTIVE",
+      "next_gap": "Approved project-level scene blocking maps now bind exact revisions into SHOT_IR; future work is an optional editable canvas, not a second spatial truth."
+    },
+    {
+      "id": "K07",
+      "owner": "导演语言、摄影与LOOK_BIBLE",
+      "trigger": ["project_configuration", "style_reference", "cinematic_camera_design", "look_revision"],
+      "producer_skills": ["script-breakdown", "camera", "lighting", "storyboard"],
+      "artifacts": ["director_viewpoint", "LOOK_BIBLE", "style_route", "camera_language"],
+      "consumers": ["sound-design", "motion-prompt", "review"],
+      "verification": ["style_route_review", "camera_review"],
+      "status": "PARTIAL",
+      "next_gap": "Nine core director-language cards, the project-level style route and the aesthetic-direction contract are active; remaining names stay recognition-only until individually researched and approved."
+    },
+    {
+      "id": "K08",
+      "owner": "叙事、剪辑与SOUND_BIBLE",
+      "trigger": ["story_pacing", "cut_density", "music_strategy", "sound_transition"],
+      "producer_skills": ["script-breakdown", "sound-design", "motion-prompt"],
+      "artifacts": ["editing_strategy", "SOUND_BIBLE", "EMOTION_CURVE", "sound_layers", "audio_tail"],
+      "consumers": ["storyboard", "audio-render", "review"],
+      "verification": ["sound_review", "prompt_compiler_contract"],
+      "status": "ACTIVE",
+      "next_gap": "Versioned emotion curves now hand triggers and audience-state changes to craft owners; add an approval writer instead of relying on manual JSON edits."
+    },
+    {
+      "id": "K09",
+      "owner": "体术、武学、动作设计与动作摄影",
+      "trigger": ["fight", "chase", "physical_contact", "action_reference"],
+      "producer_skills": ["storyboard", "camera", "performance"],
+      "artifacts": ["action_board", "action_stages", "action_camera_mode", "contact_geometry"],
+      "consumers": ["motion-prompt", "review"],
+      "verification": ["action_review", "anti_penetration_review"],
+      "status": "PARTIAL",
+      "next_gap": "Action-board schema and structural validator now cover participants, stages, contact, physics, axis and final state; retain PARTIAL until two materially different real project samples pass semantic and visual review."
+    },
+    {
+      "id": "K10",
+      "owner": "角色技能、术法斗法与VFX",
+      "trigger": ["registered_ability", "spell_scene", "vfx_interaction", "ability_continuity"],
+      "producer_skills": ["skill-builder", "storyboard"],
+      "artifacts": ["ABILITY_REGISTRY", "EPISODE_LOADOUT", "COMBAT_STATE", "VFX_plan"],
+      "consumers": ["motion-prompt", "review", "video-render"],
+      "verification": ["ability_continuity_test", "vfx_review"],
+      "status": "ACTIVE",
+      "next_gap": "ABILITY_REGISTRY → episode loadout → scene budget → approved SHOT_IR is now validated; next add an action-board validator only if repeated action failures show it is needed."
+    },
+    {
+      "id": "K11",
+      "owner": "美术、世界观、合成后期与多画幅",
+      "trigger": ["world_design", "costume", "material", "product_cg", "live_cg_bridge"],
+      "producer_skills": ["character-design", "scene-design", "prop-design", "lighting"],
+      "artifacts": ["WORLD_BIBLE", "COSTUME_BIBLE", "MATERIAL_OPTICS_BIBLE", "CG_pipeline"],
+      "consumers": ["storyboard", "motion-prompt", "review"],
+      "verification": ["asset_review", "look_review"],
+      "status": "PARTIAL",
+      "next_gap": "SHOT_IR art-direction fields and approved LOOK_BIBLE now meet in compilation; add asset-card checks that reject parallel unapproved look rules."
+    },
+    {
+      "id": "K12",
+      "owner": "类型片、广告与商业合规",
+      "trigger": ["genre_selection", "advertising_claim", "danger_scene", "commercial_reference"],
+      "producer_skills": ["script-breakdown", "review"],
+      "artifacts": ["type_treatment", "claims_gate", "compliance_constraints"],
+      "consumers": ["motion-prompt", "delivery_review"],
+      "verification": ["compliance_review"],
+      "status": "ACTIVE",
+      "next_gap": "Commercial profiles now have an independent human-review gate; retain a light path for ordinary narrative projects."
+    },
+    {
+      "id": "K13",
+      "owner": "参考片拆解、生产包与交付",
+      "trigger": ["reference_analysis", "shot_package", "handoff", "variation_selection"],
+      "producer_skills": ["storyboard", "review", "batch-render", "audio-render", "video-render"],
+      "artifacts": ["reference_breakdown", "SHOT_PACKAGE", "PROJECT_HANDOFF_CARD", "variation_plan", "take_selection"],
+      "consumers": ["motion-prompt", "review", "delivery"],
+      "verification": ["packet_review", "delivery_checklist"],
+      "status": "ACTIVE",
+      "next_gap": "Approved reference-analysis IDs now gate transfers into STYLE_LOOK_SOUND_BIBLE and SHOT_IR; future work is only better analysis authoring, not another transfer path."
+    },
+    {
+      "id": "K14",
+      "owner": "失败图谱、回归测试与黄金模板",
+      "trigger": ["review_failure", "repeated_user_correction", "release", "knowledge_change"],
+      "producer_skills": ["review", "evolution-engine"],
+      "artifacts": ["review_verdict", "failure_route", "test_case", "evolution_proposal"],
+      "consumers": ["smallest_correct_upstream_skill", "release_audit"],
+      "verification": ["unit_tests", "release_audit", "human_review"],
+      "status": "PARTIAL",
+      "next_gap": "T01—T77 now have a stable register; add executable checks only for repeated production failures rather than turning every descriptive failure into a hard gate."
+    }
+  ]
+}

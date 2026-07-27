@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedance Take Review",
+  "type": "object",
+  "required": [
+    "project_id",
+    "clip_id",
+    "take_id",
+    "generation_run_id",
+    "source_status",
+    "verdict",
+    "repair_route",
+    "observed_start_state",
+    "observed_end_state",
+    "confirmed_state_variant_dependencies",
+    "confirmed_composition_keyframe_dependencies",
+    "completed_beats",
+    "incomplete_beats",
+    "unexpected_completed_beats",
+    "continuity_breaks",
+    "accepted_deviations",
+    "recommended_state_variant_updates",
+    "recommended_composition_updates",
+    "observation_confidence",
+    "uncertainties",
+    "requires_user_confirmation"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "clip_id": { "type": "string" },
+    "take_id": { "type": "string" },
+    "generation_run_id": { "type": ["string", "null"] },
+    "source_status": { "type": "string" },
+    "verdict": { "type": "string" },
+    "repair_route": { "enum": ["", "KEEP", "POST", "IMAGE_EDIT", "REROLL", "REWRITE", "REBUILD"] },
+    "observed_start_state": { "type": ["object", "null"] },
+    "observed_end_state": { "type": ["object", "null"] },
+    "confirmed_state_variant_dependencies": {
+      "type": "object",
+      "required": ["character_state_variants", "location_state_variants", "prop_state_variants"],
+      "properties": {
+        "character_state_variants": { "type": "array", "items": { "type": "string" } },
+        "location_state_variants": { "type": "array", "items": { "type": "string" } },
+        "prop_state_variants": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "confirmed_composition_keyframe_dependencies": { "type": "array", "items": { "type": "string" } },
+    "completed_beats": { "type": "array", "items": { "type": "string" } },
+    "incomplete_beats": { "type": "array", "items": { "type": "string" } },
+    "unexpected_completed_beats": { "type": "array", "items": { "type": "string" } },
+    "continuity_breaks": { "type": "array" },
+    "accepted_deviations": { "type": "array" },
+    "recommended_state_variant_updates": { "type": "array", "items": { "type": "string" } },
+    "recommended_composition_updates": { "type": "array", "items": { "type": "string" } },
+    "observation_confidence": { "type": ["string", "number"] },
+    "uncertainties": { "type": "array" },
+    "requires_user_confirmation": { "type": "boolean" }
+  }
+}

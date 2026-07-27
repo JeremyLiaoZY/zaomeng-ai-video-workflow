@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "last_verified": "2026-07-27",
+  "purpose": "参考反推、候选评估、结构控制与 ChatGPT 网页能力边界的独立方法来源注册表。仅吸收可解释的方法，不导入外部代码、权重、品牌、人设、口号或命名风格。",
+  "policy": {
+    "primary_sources_only": true,
+    "code_or_weights_imported": false,
+    "single_score_can_approve": false,
+    "one_prompt_exact_reconstruction_claim_allowed": false,
+    "publication_allowed": false
+  },
+  "sources": [
+    {
+      "source_id": "SRC-OPENAI-GPT-ACTIONS",
+      "domain": "chatgpt_custom_gpt",
+      "title": "OpenAI GPT Actions introduction",
+      "url": "https://developers.openai.com/api/docs/actions/introduction",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 30,
+      "supports": [
+        "Custom GPT 可由 Instructions、Knowledge 与外部服务组成",
+        "GPT Actions 可通过函数调用连接外部 REST API"
+      ],
+      "does_not_support": [
+        "Knowledge 文件直接执行本地 .agents/skills 或脚本",
+        "未配置 Action 时读取 Codex 仓库、密钥、工作台或供应商队列"
+      ]
+    },
+    {
+      "source_id": "SRC-OPENAI-IMAGE-PROMPTING",
+      "domain": "image_prompting",
+      "title": "OpenAI image generation prompting guide",
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide#2-prompting-fundamentals",
+      "authority": "official",
+      "volatility": "volatile",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 30,
+      "supports": [
+        "先说明任务结构与目标，再描述构图、空间、材质和具体编辑意图",
+        "多图输入要按索引声明各自职责",
+        "迭代时保留干净基础提示词并做小范围单变量修改"
+      ],
+      "does_not_support": [
+        "单条文字提示词保证精确复刻",
+        "用长负面词列表替代构图与空间关系"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-CLIP-INTERROGATOR",
+      "domain": "reference_analysis_research",
+      "title": "CLIP Interrogator",
+      "url": "https://github.com/pharmapsychotic/clip-interrogator",
+      "authority": "primary_repository",
+      "volatility": "stable",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 180,
+      "license": "MIT",
+      "supports": [
+        "使用图像描述与 CLIP 排序生成标签或文本候选",
+        "可对自定义标签集合进行排序"
+      ],
+      "does_not_support": [
+        "标签候选等于构图、遮挡、拓扑或身份契约",
+        "反推文本保证恢复原始提示词",
+        "未经授权复制来源人物、品牌或命名风格"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-DREAMSIM",
+      "domain": "reference_candidate_evaluation",
+      "title": "DreamSim",
+      "url": "https://github.com/ssundaram21/dreamsim",
+      "authority": "primary_repository",
+      "volatility": "stable",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 180,
+      "license": "MIT",
+      "supports": [
+        "提供面向人类感知相似度的候选比较思路",
+        "可作为图像候选排序或迭代反馈的辅助证据"
+      ],
+      "does_not_support": [
+        "单一相似度分数自动批准构图、身份、权利或可交付性",
+        "替代结构、语义、真实项目和人工审核"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-ITERCOMP",
+      "domain": "reference_candidate_evaluation",
+      "title": "IterComp",
+      "url": "https://github.com/YangLing0818/IterComp",
+      "authority": "primary_repository",
+      "volatility": "stable",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 180,
+      "license": "MIT",
+      "supports": [
+        "把组合一致性拆为属性绑定、空间关系和非空间关系分别评估",
+        "用迭代反馈改进候选而不是只看单一总体分数"
+      ],
+      "does_not_support": [
+        "把研究指标直接当作生产审核通过",
+        "不经验证直接导入模型、权重或训练代码"
+      ]
+    },
+    {
+      "source_id": "SRC-GITHUB-CONTROLNET",
+      "domain": "structural_conditioning",
+      "title": "ControlNet",
+      "url": "https://github.com/lllyasviel/ControlNet",
+      "authority": "primary_repository",
+      "volatility": "stable",
+      "verified_at": "2026-07-27",
+      "recheck_after_days": 180,
+      "supports": [
+        "边缘、深度、姿态、分割等结构条件可帮助锁定生成几何关系",
+        "可作为未来支持结构控制的供应商路线参考"
+      ],
+      "does_not_support": [
+        "当前无 Actions 的网页 GPT 直接运行结构条件模型",
+        "所有图像供应商都支持相同控制输入",
+        "不经许可证、依赖和安全审计直接集成外部代码"
+      ]
+    }
+  ]
+}

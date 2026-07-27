@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "knowledge_id": "KD-SHORT-VIDEO-COMMERCE",
+  "version": "2026.07.26.1",
+  "status": "candidate_baseline",
+  "scope": "自媒体与抖音电商的可更新知识层；不替代 commerce-ugc、short-video-director 或平台官方规则",
+  "domains": [
+    {
+      "domain": "account_positioning",
+      "stable_method": "记录目标受众、可信身份、内容承诺、证据能力、禁做边界和系列栏目；定位是待验证策略，不是永久人设。",
+      "volatile_inputs": ["账号权限", "平台功能", "受众变化"],
+      "experiment_only": ["定位必然带来增长", "复制他人账号结构即可成功"]
+    },
+    {
+      "domain": "topic_selection",
+      "stable_method": "选题同时记录真实问题、受众张力、可提供证据、制作成本、商业关系和复盘问题。",
+      "volatile_inputs": ["热点", "搜索趋势", "季节性", "品类事件"],
+      "experiment_only": ["热点一定提高播放", "某类选题永久有效"]
+    },
+    {
+      "domain": "content_structure",
+      "stable_method": "开头承诺必须在后续由过程、证据、演示或转折兑现；节奏服从信息可读性。",
+      "volatile_inputs": ["平台展示形式", "时长入口", "组件能力"],
+      "experiment_only": ["固定秒数钩子", "固定剪辑密度", "万能脚本公式"]
+    },
+    {
+      "domain": "product_truth",
+      "stable_method": "建立版本化商品事实、目标人群、使用情境、核心卖点、证明方式、限制、禁说词和披露要求。",
+      "volatile_inputs": ["价格", "库存", "活动", "资质", "页面信息"],
+      "experiment_only": ["未经证实的功效", "销量排名", "用户评价", "转化承诺"],
+      "source_refs": ["SRC-DOUYIN-CREATOR-PRICE-COMMS", "SRC-DOUYIN-ECOM-LEARNING-CENTER"],
+      "real_use_gate": "涉及价格、SKU、优惠、价保、库存或适用人群时，必须绑定当次商品页面、活动条件和可追溯凭证；缺证据则降级为待核实字段，不进入文案。"
+    },
+    {
+      "domain": "ugc_spoken_delivery",
+      "stable_method": "创作者口播、实测、场景演示和剧情化表达共享同一商品事实；差异作为版本假设单独记录。",
+      "volatile_inputs": ["创作者授权", "平台披露要求", "素材版权"],
+      "experiment_only": ["某种人设或口吻天然高转化", "模仿外部创作者的固定表达"]
+    },
+    {
+      "domain": "conversion_path",
+      "stable_method": "记录内容承诺、证据、CTA、目标页面和断点；没有真实授权数据时只设计测量问题。",
+      "volatile_inputs": ["组件权限", "落地页", "活动机制", "平台归因口径"],
+      "experiment_only": ["单一视频导致成交", "播放量等同购买意图"],
+      "source_refs": ["SRC-DOUYIN-CONTENT-PUBLISH", "SRC-DOUYIN-PERMISSIONS"]
+    },
+    {
+      "domain": "data_review",
+      "stable_method": "分开记录曝光、观看、互动、点击、加购、成交、退款等观测值与因果解释；复用前比较品类、受众、素材、投放、时间和测量方式。",
+      "volatile_inputs": ["指标定义", "数据权限", "归因窗口"],
+      "experiment_only": ["一次胜出即全局胜出", "相关性自动等于因果"],
+      "source_refs": ["SRC-DOUYIN-PERMISSIONS", "SRC-DOUYIN-ECOM-LEARNING-CENTER"]
+    },
+    {
+      "domain": "compliance_change",
+      "stable_method": "真实发布前重新检查官方规则、商品事实、披露、版权、隐私、账号权限和费用授权。",
+      "volatile_inputs": ["平台规则", "法律法规", "行业限制", "审核尺度"],
+      "experiment_only": ["旧规则长期有效", "平台审核通过等于法律合规"],
+      "source_refs": ["SRC-DOUYIN-OPERATION-STANDARD", "SRC-DOUYIN-ECOM-LEARNING-CENTER", "SRC-DOUYIN-CREATOR-PRICE-COMMS"],
+      "real_use_gate": "发布、投放或带货前重新核验当前平台规则与类目规则；本知识卡只负责提出检查项，不作法律结论。"
+    }
+  ],
+  "source_registry": "docs/knowledge_source_registry.json",
+  "promotion_rule": "实验假设只有在用户批准、真实样本可追溯、跨情境复核并通过结构/语义/真实项目测试后，才可提案进入稳定 Skill 或知识；仍不得自动应用。"
+}

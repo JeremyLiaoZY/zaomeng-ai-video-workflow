@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zaomeng.local/schemas/emotion_curve.schema.json",
+  "title": "Zaomeng Emotion Curve",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "emotion_curve_id",
+    "scope",
+    "source_revision",
+    "revision",
+    "status",
+    "beats",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "emotion_curve_id": {"type": "string", "minLength": 1},
+    "scope": {
+      "enum": ["project", "episode", "scene", "sequence", "shot"]
+    },
+    "source_revision": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {
+      "enum": ["draft", "review", "approved", "locked", "rejected", "stale"]
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order",
+          "trigger",
+          "audience_state_before",
+          "audience_state_after",
+          "character_states",
+          "audiovisual_externalization"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "order": {"type": "integer", "minimum": 0},
+          "trigger": {"type": "string", "minLength": 1},
+          "audience_state_before": {"type": "string", "minLength": 1},
+          "audience_state_after": {"type": "string", "minLength": 1},
+          "character_states": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "character_id",
+                "internal_state",
+                "observable_behaviors"
+              ],
+              "properties": {
+                "character_id": {"type": "string", "minLength": 1},
+                "internal_state": {"type": "string"},
+                "observable_behaviors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "items": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          },
+          "audiovisual_externalization": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "camera",
+              "performance",
+              "lighting",
+              "sound",
+              "editing",
+              "hold_seconds"
+            ],
+            "properties": {
+              "camera": {"type": "string"},
+              "performance": {"type": "string"},
+              "lighting": {"type": "string"},
+              "sound": {"type": "string"},
+              "editing": {"type": "string"},
+              "hold_seconds": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "revision", "approved_by", "approved_at"],
+      "properties": {
+        "state": {
+          "enum": ["pending", "human_approved", "rejected", "stale"]
+        },
+        "revision": {"type": ["integer", "null"], "minimum": 1},
+        "approved_by": {"type": "string"},
+        "approved_at": {"type": "string"}
+      }
+    }
+  }
+}

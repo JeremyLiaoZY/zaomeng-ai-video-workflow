@@ -1,0 +1,54 @@
+{
+  "task_id": "task_001",
+  "task_type": "script_to_shot_package",
+  "status": "draft",
+  "project_name": "untitled_ai_video",
+  "workflow_mode": "manual_render",
+  "entry_stage": "auto",
+  "sequence_state_mode": "auto",
+  "source_script_path": "",
+  "target_project_dir": "",
+  "target_models": ["seedance_2_0", "kling"],
+  "shot_count_hint": null,
+  "generation_unit_count_hint": null,
+  "internal_shot_count_hint": null,
+  "render_strategy": "auto",
+  "needs_assets": true,
+  "needs_voice": true,
+  "inputs": {
+    "reference_video_paths": [],
+    "character_asset_paths": [],
+    "location_asset_paths": [],
+    "prop_asset_paths": [],
+    "asset_library_manifest_path": "",
+    "style_reference_paths": []
+  },
+  "outputs": {
+    "project_manifest_path": "",
+    "sequence_project_state_path": "",
+    "current_clip_contract_path": "",
+    "current_prompt_spec_path": "",
+    "current_take_review_path": "",
+    "generation_runs_path": "",
+    "shot_list_path": "",
+    "full_prompt_pack_path": ""
+  },
+  "constraints": {
+    "aspect_ratio": "9:16",
+    "language": "zh-CN",
+    "prompt_output_mode": "AUTO",
+    "avoid_analysis_columns_unless_requested": true,
+    "preserve_continuity_between_shots": true,
+    "require_story_quality_gate": true,
+    "require_evaluator_pass": true
+  },
+  "creative_context": {
+    "genre": "",
+    "audience": "",
+    "platform": "",
+    "duration_seconds": null,
+    "duration_source": "ai_director",
+    "primary_goal": ""
+  },
+  "notes": ""
+}

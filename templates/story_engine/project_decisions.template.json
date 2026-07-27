@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "stage": "project_configuration",
+      "title": "关键创作选择",
+      "question": "这一步要把观众的注意力优先放在哪里？",
+      "status": "pending",
+      "options": [
+        {
+          "option_id": "a",
+          "label": "导演推荐",
+          "description": "写清可见结果与主要取舍。",
+          "recommended": true
+        },
+        {
+          "option_id": "b",
+          "label": "备选方向二",
+          "description": "写清可见结果与主要取舍。",
+          "recommended": false
+        },
+        {
+          "option_id": "c",
+          "label": "备选方向三",
+          "description": "写清可见结果与主要取舍。",
+          "recommended": false
+        },
+        {
+          "option_id": "custom",
+          "label": "我自己填写",
+          "description": "保留自由输入，不强迫用户接受前三种。",
+          "recommended": false,
+          "allows_custom_text": true
+        }
+      ],
+      "selected_option_id": "",
+      "custom_value": ""
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "project_id": "proj_demo_seq",
+  "clip_id": "clip_002",
+  "parent_clip_id": "clip_001",
+  "scene_id": "scene_hall_01",
+  "sequence_index": 2,
+  "narrative_job": "异响出现，人物停住",
+  "felt_intent": "让观众和人物一起意识到不对劲",
+  "target_duration_sec": 10,
+  "generation_mode": "continuation",
+  "target_video_ref": "@视频1",
+  "reference_refs": [],
+  "shot_structure": "compact_single_take",
+  "shot_plan": [
+    {
+      "shot_number": 1,
+      "action": "门后异响出现，人物停住并看向门口"
+    }
+  ],
+  "sound_layers": {
+    "dialogue": [], "voiceover": [], "foley": ["停步声"], "atmos": ["走廊低频环境声"], "music": [], "vfx": [], "subtitles": []
+  },
+  "already_happened": ["beat_001"],
+  "this_clip_only": ["beat_002"],
+  "reserved_for_later": [],
+  "planned_start_state": {
+    "pose": "前倾走姿",
+    "position_in_frame": "画面中右"
+  },
+  "planned_end_state": {
+    "pose": "停住并看向门口"
+  },
+  "state_variant_dependencies": {
+    "character_state_variants": ["char-001_state-breathless.md"],
+    "location_state_variants": ["scene-001_state-door-ajar.md"],
+    "prop_state_variants": []
+  },
+  "composition_keyframe_dependencies": ["comp-001_hall-stop.md"],
+  "first_frame_goal": "接住前倾走姿和门口方向",
+  "last_frame_goal": "收在停住并看向门口",
+  "continuity_handoff_note": "下一镜继续压住门后的异响",
+  "continuity_locks": ["角色身份不变", "走廊空间不变"],
+  "allowed_changes": ["从走姿过渡到停步"],
+  "status": "planned"
+}

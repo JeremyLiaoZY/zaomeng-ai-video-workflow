@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video Manifest",
+  "type": "object",
+  "required": ["version", "project_name", "items"],
+  "properties": {
+    "version": { "const": "2.0" },
+    "project_name": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "prompt_source", "target_model", "output_path", "status", "prompt_sha256", "internal_shot_count", "duration_source"],
+        "properties": {
+          "unit_id": { "type": "string", "minLength": 1 },
+          "episode_id": { "type": "string" },
+          "episode_name": { "type": "string" },
+          "creation_mode": { "enum": ["all_reference", "single_image", "first_last_frame"] },
+          "prompt_source": { "type": "string" },
+          "image_refs": { "type": "array" },
+          "audio_refs": { "type": "array" },
+          "target_model": { "type": "string" },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "duration_source": { "enum": ["user_specified", "ai_director", "existing_project", "platform_minimum"] },
+          "internal_shot_count": { "type": "integer", "minimum": 1 },
+          "output_path": { "type": "string" },
+          "status": { "enum": ["planned", "ready_to_generate", "submitted", "generated", "needs_review", "accepted", "rejected", "stale", "blocked"] },
+          "prompt_sha256": { "type": "string" },
+          "submit_id": { "type": "string" },
+          "generation_run_id": { "type": ["string", "null"] },
+          "accepted_take_id": { "type": ["string", "null"] },
+          "review_route": { "enum": ["pending", "KEEP", "POST", "IMAGE_EDIT", "REROLL", "REWRITE", "REBUILD"] },
+          "reason_if_blocked": { "type": "string" }
+        }
+      }
+    }
+  }
+}

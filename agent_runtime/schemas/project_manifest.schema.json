@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Video Project Manifest",
+  "type": "object",
+  "required": [
+    "project_name",
+    "status",
+    "current_stage",
+    "pipeline",
+    "targets",
+    "stage_outputs",
+    "manifests",
+    "review_gates"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "project_name": { "type": "string" },
+    "series_id": { "type": "string" },
+    "series_name": { "type": "string" },
+    "episode_id": { "type": "string" },
+    "episode_number": { "type": ["integer", "null"], "minimum": 1 },
+    "episode_name": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "planning",
+        "ready_for_human_review",
+        "rework_required",
+        "repair_required",
+        "approved",
+        "ready_to_render",
+        "blocked",
+        "done"
+      ]
+    },
+    "current_stage": { "type": "string" },
+    "pipeline": {
+      "type": "object",
+      "required": ["workflow_mode", "entry_stage"],
+      "properties": {
+        "workflow_mode": { "type": "string" },
+        "entry_stage": { "type": "string" },
+        "resolved_entry_stage": { "type": "string" },
+        "script_source_mode": { "type": "string" },
+        "sequence_state_mode": { "type": "string" },
+        "sequence_state_enabled": { "type": "boolean" },
+        "render_strategy": { "enum": ["auto", "one_prompt_multishot", "shot_per_clip"] },
+        "generation_unit_count": { "type": "integer", "minimum": 0 },
+        "internal_shot_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "source_script_path": { "type": "string" },
+    "reference_index_path": { "type": "string" },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "aspect_ratio": { "type": "string" },
+        "language": { "type": "string" }
+      }
+    },
+    "stage_outputs": {
+      "type": "object",
+      "properties": {
+        "project_configuration_draft": { "type": "string" },
+        "style_look_sound_bible": { "type": "string" },
+        "compliance_profile": { "type": "string" },
+        "series_bible": { "type": "string" },
+        "master_series_outline": { "type": "string" },
+        "episode_map": { "type": "string" },
+        "episode_outline": { "type": "string" },
+        "literary_script": { "type": "string" },
+        "story_packet": { "type": "string" },
+        "asset_packet": { "type": "string" },
+        "composition_keyframe_packet": { "type": "string" },
+        "skill_packet": { "type": "string" },
+        "shot_packet": { "type": "string" },
+        "keyframe_packet": { "type": "string" },
+        "video_packet": { "type": "string" },
+        "full_prompt_pack": { "type": "string" }
+      }
+    },
+    "manifests": {
+      "type": "object",
+      "properties": {
+        "asset_library_manifest": { "type": "string" },
+        "render_manifest": { "type": "string" },
+        "audio_manifest": { "type": "string" },
+        "audio_cue_sheet": { "type": "string" },
+        "voice_bible": { "type": "string" },
+        "story_hierarchy": { "type": "string" },
+        "ability_registry": { "type": "string" },
+        "episode_loadout": { "type": "string" },
+        "scene_ability_budget": { "type": "string" },
+        "reference_analysis_registry": { "type": "string" },
+        "video_manifest": { "type": "string" },
+        "sequence_project_state": { "type": "string" },
+        "current_clip_contract": { "type": "string" },
+        "current_prompt_spec": { "type": "string" },
+        "current_take_review": { "type": "string" },
+        "generation_runs": { "type": "string" },
+        "auto_edit_job": { "type": "string" },
+        "edit_plan": { "type": "string" },
+        "auto_edit_render_report": { "type": "string" },
+        "review_request": { "type": "string" },
+        "review_verdict": { "type": "string" },
+        "human_review_record": { "type": "string" }
+        ,"variation_plan": { "type": "string" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "checklist": { "type": "string" },
+        "scope": { "enum": ["prompt_package", "render_handoff", "finished_media"] },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "blocked", "awaiting_semantic_ai_review", "awaiting_human_review", "ready_to_render", "rendering", "done"]
+        }
+      }
+    },
+    "review_gates": {
+      "type": "object",
+      "properties": {
+        "development_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "literary_script_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "story_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "asset_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "shot_keyframe_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "video_delivery_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "final_edit_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        },
+        "audio_post_packet": {
+          "type": "object",
+          "properties": {
+            "validation_pass": { "enum": ["pending", "passed", "failed", "stale"] },
+            "semantic_ai_review": { "enum": ["pending", "passed", "failed", "blocked", "stale"] },
+            "ai_review": { "type": "string" },
+            "human_review": { "type": "string" }
+          }
+        }
+      }
+    },
+    "workbench_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["record_id", "label", "description", "path"],
+        "properties": {
+          "record_id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "path": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "episode_id": { "type": "string" },
+          "episode_number": { "type": "integer", "minimum": 1 },
+          "episode_name": { "type": "string" },
+          "outline_path": { "type": "string" },
+          "literary_script_path": { "type": "string" },
+          "source_master_outline_revision": { "type": "string" },
+          "outline_status": { "type": "string" },
+          "literary_script_status": { "type": "string" },
+          "script_path": { "type": "string" },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "shot_id": { "type": "string" },
+                "shot_dir": { "type": "string" },
+                "status": { "type": "string" },
+                "generation_unit_id": { "type": "string" },
+                "internal_shot_count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "last_updated": { "type": "string" }
+  }
+}

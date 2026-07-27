@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "blocking_map_id": "blocking_scene_001",
+  "scene_asset_id": "loc_001",
+  "title": "场景空间站位图",
+  "revision": 1,
+  "status": "draft",
+  "coordinate_system": {
+    "mode": "relative_top_down",
+    "width": 100,
+    "height": 100,
+    "north_label": "北｜场景纵深",
+    "south_label": "南｜主要入口",
+    "scale_note": "相对位置示意，不代表真实米制尺寸；世界左右与画面左右必须分开声明。",
+    "screen_side_policy": "SCREEN_MAPPING_DECLARED_PER_SHOT"
+  },
+  "text_diagram": "[北｜场景纵深]\n\n┌──────────────────────────┐\n│         主活动区          │\n│       角色A（面南）        │\n├──────────┬───────────────┤\n│ 左侧功能区 │   右侧功能区   │\n│ 群体甲     │   角色B（面北） │\n└─────┬────┴──────┬────────┘\n      │  中央通道   │\n      └─────↑──────┘\n[南｜主要入口]",
+  "zones": [
+    {
+      "zone_id": "zone_primary_action",
+      "label": "主活动区",
+      "kind": "action",
+      "x": 30,
+      "y": 12,
+      "width": 40,
+      "height": 24,
+      "purpose": "主要表演、对峙或信息揭示发生区"
+    },
+    {
+      "zone_id": "zone_center_aisle",
+      "label": "中央通道",
+      "kind": "aisle",
+      "x": 43,
+      "y": 36,
+      "width": 14,
+      "height": 52,
+      "purpose": "人物进入、退出与纵深调度的主要通道"
+    }
+  ],
+  "anchors": [
+    {
+      "anchor_id": "anchor_main_entry",
+      "label": "主要入口",
+      "kind": "door",
+      "x": 50,
+      "y": 94
+    }
+  ],
+  "subjects": [
+    {
+      "subject_id": "subject_character_a",
+      "label": "角色A",
+      "kind": "character",
+      "asset_ref": "@char-001",
+      "zone_id": "zone_primary_action",
+      "x": 50,
+      "y": 24,
+      "facing": "面向南侧主要入口",
+      "count": 1,
+      "formation": "单人固定站位",
+      "state": "基准开场站位，待人工确认"
+    },
+    {
+      "subject_id": "subject_character_b",
+      "label": "角色B",
+      "kind": "character",
+      "asset_ref": "@char-002",
+      "zone_id": "zone_center_aisle",
+      "x": 50,
+      "y": 72,
+      "facing": "面向北侧主活动区",
+      "count": 1,
+      "formation": "单人进入位",
+      "state": "从主要入口进入，待人工确认"
+    }
+  ],
+  "paths": [
+    {
+      "path_id": "path_character_b_entry",
+      "label": "角色B进入动线",
+      "subject_ids": ["subject_character_b"],
+      "points": [
+        {"x": 50, "y": 94},
+        {"x": 50, "y": 72},
+        {"x": 50, "y": 52}
+      ],
+      "trigger": "本场调度开始后进入",
+      "end_state": "停在中央通道中段并面向角色A"
+    }
+  ],
+  "no_cross_zones": [],
+  "axis": {
+    "dominant_world_axis": "主要入口至主活动区形成南北纵轴",
+    "camera_safe_side": "正式分镜确认前不越过人物A—人物B关系轴",
+    "screen_mapping_note": "俯视图只记录世界方位；每个镜头另行声明谁在画左、谁在画右。"
+  },
+  "shot_overrides": [],
+  "approval": {
+    "human_status": "pending",
+    "reviewed_revision": null,
+    "review_note": "这是待确认草案，不得作为已批准站位写入正式提示词。"
+  }
+}
