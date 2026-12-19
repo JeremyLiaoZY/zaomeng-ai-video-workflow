@@ -27,6 +27,21 @@ ALLOWED_PROVIDER_OPERATIONS = {
 }
 
 
+def _strict_int(value: object) -> int:
+    """Return value only when it is a real integer, else 0.
+
+    Authorization limits must fail closed on malformed records. Plain
+    int() coercion does the opposite: JSON true becomes 1 because bool
+    is an int subclass, 3.9 is truncated to 3, and the string "2"
+    becomes 2, so a record that was never written as a valid grant
+    could still authorize paid work.
+    """
+
+    if isinstance(value, bool) or not isinstance(value, int):
+        return 0
+    return value
+
+
 def _read_authorization(project_dir: Path) -> dict[str, Any]:
     path = project_dir / AUTHORIZATION_RELATIVE_PATH
     try:
@@ -65,12 +80,9 @@ def paid_image_authorization_status(
         reasons.append("本次请求没有匹配项目费用授权编号")
     if not str(record.get("approved_by") or "").strip():
         reasons.append("项目授权缺少 approved_by")
-    try:
-        max_attempts = int(record.get("max_attempts") or 0)
-    except (TypeError, ValueError):
-        max_attempts = 0
+    max_attempts = _strict_int(record.get("max_attempts"))
     if not 1 <= max_attempts <= 3:
-        reasons.append("项目授权的 max_attempts 必须在 1 到 3 之间")
+        reasons.append("项目授权的 max_attempts 必须在 1 到 3 之间的整数")
     return {
         "allowed": not reasons,
         "global_enabled": global_enabled,
@@ -178,21 +190,19 @@ def paid_provider_authorization_status(
     if grant is None:
         reasons.append(f"项目授权未包含 {provider_text or 'missing'} / {operation_text or 'missing'}")
         grant = {}
-    try:
-        max_jobs = int(grant.get("max_jobs") or 0)
-    except (TypeError, ValueError):
-        max_jobs = 0
-    try:
-        max_attempts = int(grant.get("max_attempts") or 0)
-    except (TypeError, ValueError):
-        max_attempts = 0
+    max_jobs = _strict_int(grant.get("max_jobs"))
+    max_attempts = _strict_int(grant.get("max_attempts"))
+    # The requested counts get the same treatment: True or 1.5 is not a
+    # job count, and comparing them against the limit used to pass.
+    jobs_requested = _strict_int(requested_jobs)
+    attempts_requested = _strict_int(requested_attempts)
     if not 1 <= max_jobs <= 100:
-        reasons.append("供应商授权的 max_jobs 必须在 1 到 100 之间")
-    elif not 1 <= requested_jobs <= max_jobs:
+        reasons.append("供应商授权的 max_jobs 必须在 1 到 100 之间的整数")
+    elif not 1 <= jobs_requested <= max_jobs:
         reasons.append(f"本次任务数 {requested_jobs} 超出授权上限 {max_jobs}")
     if not 1 <= max_attempts <= 3:
-        reasons.append("供应商授权的 max_attempts 必须在 1 到 3 之间")
-    elif not 1 <= requested_attempts <= max_attempts:
+        reasons.append("供应商授权的 max_attempts 必须在 1 到 3 之间的整数")
+    elif not 1 <= attempts_requested <= max_attempts:
         reasons.append(f"本次尝试次数 {requested_attempts} 超出授权上限 {max_attempts}")
     return {
         "allowed": not reasons,
